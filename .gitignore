@@ -1,0 +1,8 @@
+.hallmark/shots/
+.hallmark/before/
+.hallmark/before.json
+.hallmark/before.txt
+.hallmark/compare.html
+node_modules/
+.DS_Store
+Thumbs.db
