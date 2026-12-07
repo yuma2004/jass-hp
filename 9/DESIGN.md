@@ -1,6 +1,6 @@
 ---
 name: JASS Swiss Kinetic Editorial (Locomotive-Inspired)
-version: 1.0
+version: 3.0
 reference_url: https://locomotive.ca/en
 colors:
   background: '#fafafc'
@@ -25,42 +25,39 @@ colors:
   menu-overlay-fg: '#141416'
   error: '#c93434'
 typography:
-  display-hero:
-    fontFamily: "'Cormorant Garamond', 'Shippori Mincho', serif"
-    fontSize: 'clamp(2.75rem, 6.2vw, 5.25rem)'
-    fontWeight: '400'
-    lineHeight: '1.08'
-    letterSpacing: '-0.02em'
-  display-row:
-    fontFamily: "'Cormorant Garamond', 'Shippori Mincho', serif"
-    fontSize: 'clamp(2.25rem, 6.8vw, 6.5rem)'
-    fontWeight: '400'
-    lineHeight: '1.05'
-    letterSpacing: '-0.025em'
-  statement-lg:
-    fontFamily: "'Inter', 'Noto Sans JP', sans-serif"
-    fontSize: 'clamp(1.5rem, 3.1vw, 2.75rem)'
-    fontWeight: '400'
-    lineHeight: '1.32'
-    letterSpacing: '-0.015em'
-  editorial-medium:
-    fontFamily: "'Inter', 'Noto Sans JP', sans-serif"
-    fontSize: 'clamp(1.125rem, 1.75vw, 1.625rem)'
-    fontWeight: '400'
-    lineHeight: '1.38'
-    letterSpacing: '-0.01em'
+  scale: '12 / 14 / 16 / 20 / 28 / 40 / 64 / 120 px (8 steps, nothing below 12px)'
+  display-hero-ja:
+    fontFamily: "'Shippori Mincho', serif"
+    fontSize: 'clamp(2.75rem, 5.2vw, 4.75rem) desktop / clamp(1.85rem, 7.2vw, 2.5rem) mobile'
+    fontWeight: '500'
+    lineHeight: '1.22'
+  hero-signature-en:
+    fontFamily: "'Cormorant Garamond', serif"
+    fontStyle: 'italic'
+    fontSize: '20px'
+  display-section:
+    fontFamily: "'Cormorant Garamond', serif"
+    fontSize: 'clamp(40px, 6vw, 120px)'
+    lineHeight: '1.02'
+  display-section-ja:
+    fontFamily: "'Shippori Mincho', serif"
+    fontSize: 'clamp(28px, 4.6vw, 64px)'
+    fontWeight: '500'
+  numerals:
+    fontFamily: "'Inter', sans-serif"
+    fontVariantNumeric: 'tabular-nums lining-nums'
   body-base:
     fontFamily: "'Inter', 'Noto Sans JP', sans-serif"
-    fontSize: '15px'
-    fontWeight: '400'
-    lineHeight: '1.65'
-    letterSpacing: '0em'
+    fontSize: '16px'
+    lineHeight: '1.75'
   label-meta:
     fontFamily: "'Inter', 'Noto Sans JP', sans-serif"
-    fontSize: '13px'
+    fontSize: '12px'
     fontWeight: '500'
-    lineHeight: '1.3'
-    letterSpacing: '0.02em'
+    letterSpacing: '0.04em'
+  header:
+    wordmark: '20px / 600'
+    links: '14px / 500 (nav, JASSNET ログイン ↗, Contact, Menu)'
 rounded:
   DEFAULT: '0px'
   none: '0px'
@@ -229,13 +226,36 @@ Locomotive's signature tension comes from pairing an **ultra-refined high-contra
 
 ---
 
-## 7. v2 Spatial Motion Layer (Spatial Swiss Kinetic)
+## 7. v3 Definitive Layer (supersedes v2)
 
-The v2 layer adds depth without changing the Swiss grammar (0px radius, 2px rules, `#141416` / `#fafafc` / `#fd6262`, Col-7 spine). Depth is expressed through *planes and rules*, never glow.
+v3 keeps the Swiss grammar (0px radius, 2px rules, `#141416` / `#fafafc` / `#fd6262`) and replaces every v2 tilt with flat, sharp type and frames. Sections 3–4 above describe the v1 baseline; where they differ, **this section wins**.
 
-* **Hero 3D stage:** `.hero` is the camera (`perspective: 1400px`). `.hero__depth` (`preserve-3d`) holds the atmosphere plate at `translateZ(-280px)` (with its protective shade, so copy contrast never shifts) and the projected canvas at `translateZ(-40px)`. The canvas performs true `x, y, z → screen` projection of a wireframe hall and a twisting matte vermilion ribbon through `Web申込 / 来店 / 本契約` to `≈ 2× RETURN`. Fine pointers get ±2.5deg tilt; scroll dollies the camera along Z. Copy stays un-rotated (front layer, counter-parallax only).
-* **Services horizontal stage:** ≥1024px with motion allowed, `.hscroll.is-pinned` pins a `100svh` stage and maps vertical scroll to horizontal travel with a short dwell per panel; panels tilt `rotateY(±17deg)`, recede in Z and their photo drifts inversely. The pin only engages when every panel fits (otherwise, and below 1024px or with reduced motion, a native `scroll-snap` carousel with prev/next and `view(inline)` 3D is used). Quick-jump tabs, `← / → / Home / End` and Tab-focus all navigate.
-* **Manifesto depth:** outlined `1 : 2×` structural type (back) drifts slower than the `1 → 2×` monument (front) via a named view timeline.
-* **Performance Model:** `.gate3d` corridor of 2px-ruled frames in perspective; the vermilion gate slides through Z to the selected conversion point; fine-pointer hover adds a restrained tilt.
-* **Market Proof:** two-band data ribbon moving in opposite directions, driven only by scroll (no autoplay, WCAG 2.2.2); bars and data rows "stand up" from `rotateX(34deg)` on entry.
-* **Rules:** animate only `transform` / `opacity` / `clip-path`; scroll-driven CSS lives inside `@supports ((animation-timeline: view()) and (animation-range: entry))` with `animation-timeline` / `animation-range` after the `animation` shorthand, plus a light JS fallback; `prefers-reduced-motion: reduce` removes every tilt, parallax and the scroll-jack.
+### 7.1 Type & hierarchy
+* **8-step scale only:** `12 / 14 / 16 / 20 / 28 / 40 / 64 / 120px` (CSS tokens `--t-12` … `--t-120`; fluid clamps only between neighbouring steps). Nothing below 12px anywhere (verified).
+* **Hero:** the Japanese value proposition is the protagonist — `Shippori Mincho 500`, `clamp(2.75rem, 5.2vw, 4.75rem)` (mobile `clamp(1.85rem, 7.2vw, 2.5rem)`). `Your Sales Growth Partner.` is a 20px Cormorant italic signature above it. The business list (`.hero__intro`) is gone.
+* **Header:** wordmark `JASS, inc.` 20px/600 leads; nav, `JASSNET ログイン ↗` (`https://asp.jass-inc.com/`), `Contact` and `Menu` are 14px.
+* **Numerals:** every figure (`.num`, `.merit__idx`, market values, ratio, tabs) is Inter with `tabular-nums lining-nums` — no Cormorant old-style "o1".
+
+### 7.2 Copy roles (one message, one place)
+| Section | Role | Key copy |
+| --- | --- | --- |
+| Hero | Promise | 「広告費は、成果が出てから払う。」 / 「かけた広告費の約2倍の売上リターンを目標に、成果地点から1社ずつ設計します。」 / CTA `成果地点を相談する →` |
+| 02 Why | Dilemma & philosophy | 「伸びている会社ほど、広告費が足りない。」 Q1/Q2 → 「先に払う広告から、成果に払う広告へ。」 → 1 : 約2×（目標）→ 「成果地点も、広告費も、最初に決めきらなくていい。走りながら、1社ごとに組み替えていく。」 |
+| 03 Services | Value + short spec | lead 1–2 sentences + 2–3 facts per business; no 後払い / 2倍 / 55% repeats |
+| 04 Model | Home of 後払い & 成果地点 | 「成果の定義は、運用しながら磨ける。」 + 4 benefit headlines |
+| 05 Market | Home of every figure | each official number appears exactly once |
+| 07 Contact | Ask | 「増やしたいのは、申し込みですか。来店ですか。」 |
+
+Removed: 「無料相談」, 「売上に直結した成果にのみ」, 「日々の暮らしに寄り添う」, `Partners & Cases — Coming soon...`, UI-instruction lead text, the red `How this form works` box (replaced by a calm 1–2 line note under the buttons). 「約2倍」 is always paired with 「目標」.
+
+### 7.3 Motion system
+1. **Intro "1 → 2× Vermilion Aperture" (0.9s):** inline `<head>` CSS + script; first visit per session only (`sessionStorage`), off under `prefers-reduced-motion`, skipped by pointer / key / wheel / touch / scroll, `pointer-events: none`, CSS self-destructs at 1.25s. A small (28px) `1` turns into a vermilion `2×` as a `#fd6262` line flashes across, then two curtains open from that line with `clip-path: inset()`. The hero H1 is painted underneath from the first frame (`opacity: 1`, no transform) and is the LCP element.
+2. **Hero WebGL2 shader (raw, zero dependencies):** fragment-shader raymarching of an obsidian architectural hall with a floating frosted-glass / obsidian prism; one vermilion beam enters and leaves as **two** amplified beams (1 → 2). Fresnel rim light, frosted transmission, polished-floor reflection, caustic pools, film grain, filmic tonemap. Pointer moves only the light source and refraction spread; scroll dollies the camera into the light. Starts after `load` + idle, cross-fades over the `hero-atmosphere.webp` poster, DPR ≤ 1.5 with adaptive resolution, pauses off-screen / hidden tab, falls back to the poster on no-WebGL2, context loss or reduced motion. No text or diagrams in the scene.
+3. **Services — flat horizontal stage:** cards, 2px rules and text are never rotated or scaled. ≥1024px (min-height 640px, motion OK, content fits) → sticky pinned horizontal slide; otherwise native scroll-snap carousel. Depth = the photo drifting against the travel inside its fixed frame + a `clip-path` opening on change + a **vermilion light line** that runs along the cards' top edge across the boundary into the next business (and draws the active card's top rule). Tabs `01 JASSNET / 02 JASS Palette / 03 Digital Marketing / 04 Commerce` (short names below 1280px; never ellipsised). Mobile card order: name → facts → image; panel numbers appear only in the tabs.
+4. **Model — conversion-gate drag funnel (Canvas 2D):** particles flow 表示 → クリック → Web申込 → 来店 → 本契約; the vermilion gate is dragged or clicked (or set with the radios). Only particles that pass the gate turn into a `¥` signal and land; everything before it flows through or drops off at zero cost. Linked to the 先行投資型 vs JASSNET lanes and the readout. Reduced motion → a static diagram redrawn on change.
+5. **Manifesto 1 : 2× bars:** extruded (front / top / end faces) ink and vermilion bars grow in an exact 1 : 2 ratio via `animation-timeline` (`@supports ((animation-timeline: view()) and (animation-range: entry))`) with a light JS fallback.
+
+Removed in v3: the 2D canvas wireframe hall / ribbon / labels / particles in the hero, Services `rotateY(±17deg)` cover-flow, `.gate3d` CSS corridor, Market `rotateX(34deg)` stand-up, the two-band data ribbon.
+
+### 7.4 Verification (headless Chrome, 1440 / 768 / 390 × normal + reduced motion)
+Horizontal overflow 0px · console errors 0 · images 5/5 · WebGL2 shader compiled & rendering with 0 errors (poster-only under reduced motion) · min font 12px · contrast AA (0 failures) · intro plays once, skips on key press, absent on second visit · LCP = hero copy · Services tabs never clipped, card transforms `none` · funnel drag → 本契約 and click → 来店 update radios and lanes.

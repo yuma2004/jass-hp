@@ -13,7 +13,7 @@
 | [`3/`](3/) | **JASS Reimagined / 脱テンプレート・エディトリアル** | 全幅ワードマーク・写真モザイク・データポスター・斜めスライス事業展示のエディトリアル構成（[詳細](3/BRIEF.md)） |
 | [`4/`](4/) | **JASS Live Media Engine / 事業直結3D・WebGL** | ローカルThree.jsとカスタムGLSLで全6シーン（3Dメディアウォール・成果ゲート・日本列島アドネットワーク・4事業3Dポッド・伴走フロー・東京⇄大阪アーク）を描画（[詳細](4/BRIEF.md)） |
 | [`5/`](5/) | **JASS Bifurcation & Craft / 分岐と倍増のフラット3D** | ASP事業「JASSNET」を主軸に、フラット3トーン幾何学3D（分岐ゲート・ズームスルー / アウトライン充填台帳 / 白反転ベントー / JASSNETアイソメ橋梁 / 3Dルーバー）で構築（[詳細](5/BRIEF.md) / [デザイン仕様](5/DESIGN.md)） |
-| [`9/`](9/) | **JASS Spatial Swiss Kinetic / Locomotive×3D奥行き・横スライド** | Locomotiveの実測スイスグリッドに3D透視投影ヒーロー・縦スクロール連動3D横スライドServices（モバイルはスナップカルーセル）・3D成果ゲート・逆方向データリボンとCodex建築ビジュアル5点を統合しClaude Opus 5.5で実装（[詳細](9/BRIEF.md) / [デザイン仕様](9/DESIGN.md)） |
+| [`9/`](9/) | **JASS Spatial Swiss Kinetic v3 / WebGL2プリズム×正面横スライド×粒子ファネル** | Locomotiveのスイスグリッドに、0.9秒非ブロッキング幕開けイントロ・外部依存ゼロの生WebGL2プリズム屈折シェーダー（1→2本光束）・正面フラット横スライドServices（Codex建築ビジュアル5点）・Canvas 2Dドラッグ粒子ファネルを統合（[詳細](9/BRIEF.md) / [デザイン仕様](9/DESIGN.md)） |
 
 ---
 
