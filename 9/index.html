@@ -13,6 +13,8 @@
   <link rel="preload" as="image" type="image/webp" href="assets/hero-atmosphere.webp" imagesrcset="assets/hero-atmosphere-960.webp 960w, assets/hero-atmosphere.webp 1672w" imagesizes="(max-aspect-ratio: 16/9) 200vh, 100vw" fetchpriority="high">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Hero 3D: local Three.js r187 ES modules (no CDN). hero3d.js imports them only after load + idle. -->
+  <script type="importmap">{"imports":{"three":"./js/vendor/three.module.js"}}</script>
   <!-- Intro "1 → 2× Vermilion Aperture" — inline so it paints with the first frame.
        Non-blocking: pointer-events none, the hero behind is already rendered,
        CSS self-destructs at 1.25s even if no script runs. -->
@@ -124,7 +126,7 @@
   <main id="main" tabindex="-1">
 
     <!-- ============================================================
-         01 — Hero: obsidian space, WebGL2 prism (poster = photograph)
+         01 — Hero: Three.js PBR sculpture field (poster = photograph)
          ============================================================ -->
     <section class="hero" data-theme="dark" aria-labelledby="hero-title">
       <div class="hero__stage" aria-hidden="true">
@@ -746,5 +748,6 @@
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
 
   <script src="js/main.js" defer></script>
+  <script type="module" src="js/hero3d.js"></script>
 </body>
 </html>

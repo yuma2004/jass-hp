@@ -377,6 +377,12 @@ a[href^="tel:"] { white-space: nowrap; }
   padding-bottom: 20px;
   overflow: hidden;
   isolation: isolate;
+  /* efficient-background-processing: the browser may skip the hero once it is
+     far off-screen; hero3d.js listens for contentvisibilityautostatechange
+     (IntersectionObserver fallback) and stops physics + rendering entirely. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100vw auto 100vh;
+  contain-intrinsic-size: auto 100vw auto 100svh;
 }
 .hero__stage { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .hero__stage picture { position: absolute; inset: 0; }
@@ -396,21 +402,43 @@ a[href^="tel:"] { white-space: nowrap; }
   transition: opacity 1.6s var(--ease-io);
 }
 .hero.is-gl-live .hero__gl { opacity: 1; }
-/* Copy protection travels over both the poster and the shader */
+/* Copy protection plate: travels over both the poster and the 3D field.
+   Layers (header veil ≥ 0.84 under the 60px bar / bottom-up / left-in + a
+   soft ellipse behind the copy) keep the header links, H1, sub copy and CTA
+   WCAG AA even if a pure-white ceramic piece drifts directly behind them. */
 .hero__shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(20, 20, 22, 0.7) 0%, rgba(20, 20, 22, 0) 22%, rgba(20, 20, 22, 0) 46%, rgba(20, 20, 22, 0.66) 74%, rgba(20, 20, 22, 0.92) 100%),
-    linear-gradient(90deg, rgba(20, 20, 22, 0.72) 0%, rgba(20, 20, 22, 0.34) 40%, rgba(20, 20, 22, 0) 66%);
+    radial-gradient(ellipse 58% 52% at 20% 80%, rgba(20, 20, 22, 0.62) 0%, rgba(20, 20, 22, 0.4) 45%, rgba(20, 20, 22, 0) 78%),
+    linear-gradient(180deg, rgba(20, 20, 22, 0.9) 0, rgba(20, 20, 22, 0.84) var(--header), rgba(20, 20, 22, 0) calc(var(--header) + 130px)),
+    linear-gradient(180deg, rgba(20, 20, 22, 0) 36%, rgba(20, 20, 22, 0.5) 54%, rgba(20, 20, 22, 0.84) 74%, rgba(20, 20, 22, 0.95) 100%),
+    linear-gradient(90deg, rgba(20, 20, 22, 0.86) 0%, rgba(20, 20, 22, 0.74) 30%, rgba(20, 20, 22, 0.42) 50%, rgba(20, 20, 22, 0) 68%);
 }
 @media (max-width: 767px) {
   .hero__shade {
-    background: linear-gradient(180deg, rgba(20, 20, 22, 0.66) 0%, rgba(20, 20, 22, 0.1) 18%, rgba(20, 20, 22, 0.2) 38%, rgba(20, 20, 22, 0.86) 58%, rgba(20, 20, 22, 0.97) 100%);
+    background:
+      linear-gradient(180deg, rgba(20, 20, 22, 0.9) 0, rgba(20, 20, 22, 0.84) var(--header), rgba(20, 20, 22, 0) calc(var(--header) + 90px)),
+      linear-gradient(180deg, rgba(20, 20, 22, 0) 36%, rgba(20, 20, 22, 0.72) 50%, rgba(20, 20, 22, 0.94) 60%, rgba(20, 20, 22, 0.98) 100%);
   }
 }
 
 .hero__body { row-gap: 0; position: relative; }
+/* SP: a scrim that travels with the copy block (whatever its height), so the
+   signature line keeps AA even when a ceramic piece floats just above it */
+@media (max-width: 767px) {
+  .hero__body::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -24px;
+    right: -24px;
+    top: -84px;
+    bottom: -8px;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(20, 20, 22, 0) 0, rgba(20, 20, 22, 0.62) 46px, rgba(20, 20, 22, 0.86) 84px, rgba(20, 20, 22, 0.9) 100%);
+  }
+}
 .hero__sig {
   font-family: var(--f-display);
   font-style: italic;
@@ -1584,7 +1612,6 @@ html.menu-open { overflow: hidden; }
   .menu { clip-path: none; }
   .menu__nav li > a { transform: none; }
   .has-cursor .cursor { display: none; }
-  .hero__gl { display: none; }
   .ratio__bar { width: var(--to) !important; animation: none !important; }
   .ratio__v { animation: none !important; opacity: 1 !important; transform: none !important; }
   .panel__img, .hscroll__track { transform: none !important; animation: none !important; }
