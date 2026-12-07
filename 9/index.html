@@ -83,23 +83,28 @@
          01 — Full-bleed Obsidian Hero
          ============================================================ -->
     <section class="hero" data-theme="dark" aria-labelledby="hero-title">
-      <!-- Atmosphere plate (decorative): photo → protective shade → canvas → copy -->
-      <div class="hero__media" aria-hidden="true">
-        <div class="hero__plate" data-hero-plate>
-          <picture>
-            <source type="image/webp" srcset="assets/hero-atmosphere-960.webp 960w, assets/hero-atmosphere.webp 1672w" sizes="(max-aspect-ratio: 16/9) 200vh, 100vw">
-            <img class="hero__bg" src="assets/hero-atmosphere.png" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
-          </picture>
+      <!-- 3D depth stage (decorative):
+           back  — architectural atmosphere plate + protective shade (translateZ far)
+           mid   — perspective-projected wireframe + conversion ribbon canvas
+           front — display headline & CTA rail (DOM, below) -->
+      <div class="hero__depth" aria-hidden="true" data-hero-depth>
+        <div class="hero__media">
+          <div class="hero__plate" data-hero-plate>
+            <picture>
+              <source type="image/webp" srcset="assets/hero-atmosphere-960.webp 960w, assets/hero-atmosphere.webp 1672w" sizes="(max-aspect-ratio: 16/9) 200vh, 100vw">
+              <img class="hero__bg" src="assets/hero-atmosphere.png" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
         </div>
+        <canvas class="hero__canvas"></canvas>
       </div>
-      <canvas class="hero__canvas" aria-hidden="true"></canvas>
 
-      <div class="hero__top grid">
+      <div class="hero__top grid" data-hero-front>
         <p class="hero__index meta">(01) — Japan All System Service</p>
         <p class="hero__intro">成果報酬型広告ASP「JASSNET」の運営を軸に、インフルエンサー施策、LP制作・システム開発、商品卸売・ECまで。</p>
       </div>
 
-      <div class="hero__bottom grid">
+      <div class="hero__bottom grid" data-hero-front>
         <h1 class="hero__title" id="hero-title" data-reveal="mask">
           <span class="hero__title-en mask"><span class="line"><span>Your Sales</span></span><span class="line"><span>Growth Partner.</span></span></span>
           <span class="hero__title-ja mask"><span class="line"><span>広告費の<em>約2倍</em>の売上へ、</span></span><span class="line"><span>成果地点から伴走する。</span></span></span>
@@ -133,7 +138,13 @@
         <p class="manifesto__copy meta">©2024–2026<br>JASS, inc.</p>
       </div>
 
-      <div class="manifesto__tower-wrap grid">
+      <div class="manifesto__tower-wrap grid" data-depth-scene>
+        <!-- Back layer: giant structural typography (decorative, slower parallax) -->
+        <div class="manifesto__depth" aria-hidden="true">
+          <span class="manifesto__ghost" data-depth-back><span>1</span><span class="manifesto__ghost-sep">:</span><span>2×</span></span>
+        </div>
+        <!-- Front layer: the 1 → 2× monument (faster parallax) -->
+        <div class="tower-par" data-depth-front>
         <div class="tower" data-reveal>
           <div class="tower__monument" aria-hidden="true">
             <div class="tower__fig">
@@ -153,6 +164,7 @@
             <li><span class="tower__q">Q2</span>「売上は伸びているが、広告費が足りない。」</li>
           </ul>
           <p class="tower__answer">そのどちらにも、<strong>成果が出た分だけ支払う</strong>成果報酬型広告で応える。</p>
+        </div>
         </div>
       </div>
 
@@ -176,206 +188,145 @@
           <span class="mask"><span class="line"><span>Services <span class="count">(04)</span></span></span></span>
           <span class="sec-head__ja">4つの事業領域</span>
         </h2>
-        <p class="sec-head__lead">成果報酬型ASPを中心に、集客の入口から受け皿、商品流通までを一社で。各行を開くと、事業内容と導線をご確認いただけます。</p>
+        <p class="sec-head__lead">成果報酬型ASPを中心に、集客の入口から受け皿、商品流通までを一社で。4つの事業を1枚ずつご覧いただけます。スクロール・スワイプ、または上部の番号や「前へ / 次へ」（矢印キー）で移動できます。</p>
       </div>
 
-      <div class="svc-list" data-svc-list>
-
-        <article class="svc is-open" data-svc="0">
-          <h3 class="svc__heading">
-            <button class="svc__trigger grid" type="button" aria-expanded="true" aria-controls="svc-panel-1" id="svc-btn-1" data-cursor="CLOSE">
-              <span class="svc__idx">01</span>
-              <span class="svc__title">JASSNET</span>
-              <span class="svc__tag">ASP事業</span>
-              <span class="svc__toggle" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="svc__drawer" id="svc-panel-1" role="region" aria-labelledby="svc-btn-1">
-            <div class="svc__inner">
-              <div class="svc__body grid">
-                <p class="svc__label meta">Overview</p>
-                <p class="svc__lead">成果報酬型広告（アフィリエイトASP）プラットフォームの運営。広告主とアフィリエイター・メディアを仲介し、企業向けの集客・販促支援と、個人向けのアフィリエイト環境を提供します。</p>
-                <div class="svc__fig">
-                  <div class="svc__frame">
-                    <picture>
-                      <source type="image/webp" srcset="assets/service-jassnet-720.webp 720w, assets/service-jassnet.webp 1448w" sizes="(min-width: 1200px) 38vw, (min-width: 768px) 56vw, 100vw">
-                      <img class="svc__img" src="assets/service-jassnet.png" alt="分岐点を朱色の一線が貫く、白と黒の二股の構造体" width="1448" height="1086" loading="lazy" decoding="async">
-                    </picture>
-                  </div>
-                  <p class="svc__cap meta" aria-hidden="true"><span>Fig. 01</span><span>Branch / 分岐</span></p>
-                </div>
-                <div class="svc__detail">
-                  <ul class="svc__points">
-                    <li><span>For Advertisers</span>集客・販促支援。成果地点（Web申込・来店・本契約など）と広告費用を柔軟に調整</li>
-                    <li><span>For Media</span>メディア・アフィリエイター向けのアフィリエイト環境を提供</li>
-                    <li><span>Billing</span>1件の成果獲得ごとの後払い。常に約2倍のリターンに向けて広告費を調整</li>
-                  </ul>
-                  <div class="svc__actions">
-                    <a class="arrow-link" href="https://asp.jass-inc.com/" target="_blank" rel="noopener" data-cursor="↗"><span>JASSNET ポータルへ</span><span class="arrow-link__icon" aria-hidden="true">↗</span><span class="sr-only">（新しいタブで開きます）</span></a>
-                    <a class="arrow-link" href="#contact" data-topic="advertiser" data-about="JASSNET" data-cursor="WRITE"><span>広告出稿を相談する</span><span class="arrow-link__icon" aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-              </div>
+      <!-- Horizontal stage:
+           desktop ≥1024px (motion OK) — sticky 100svh stage, vertical scroll drives the track sideways (JS adds .is-pinned)
+           otherwise — native swipe carousel with scroll-snap + prev / next -->
+      <div class="hscroll" data-hscroll role="region" aria-roledescription="カルーセル" aria-label="4つの事業領域">
+        <div class="hscroll__stage" data-hs-stage>
+          <div class="hscroll__bar">
+            <p class="hscroll__label meta" aria-hidden="true">Services <span>(04)</span></p>
+            <ol class="hscroll__tabs" aria-label="事業を選んで移動">
+              <li><button class="hscroll__tab" type="button" aria-controls="svc-1" aria-current="true" data-hs-tab="0" data-cursor="GO"><span class="hscroll__tab-n">01</span><span class="hscroll__tab-t">JASSNET</span></button></li>
+              <li><button class="hscroll__tab" type="button" aria-controls="svc-2" data-hs-tab="1" data-cursor="GO"><span class="hscroll__tab-n">02</span><span class="hscroll__tab-t">JASS Palette</span></button></li>
+              <li><button class="hscroll__tab" type="button" aria-controls="svc-3" data-hs-tab="2" data-cursor="GO"><span class="hscroll__tab-n">03</span><span class="hscroll__tab-t">Digital Marketing</span></button></li>
+              <li><button class="hscroll__tab" type="button" aria-controls="svc-4" data-hs-tab="3" data-cursor="GO"><span class="hscroll__tab-n">04</span><span class="hscroll__tab-t">Commerce &amp; Advisory</span></button></li>
+            </ol>
+            <div class="hscroll__nav">
+              <p class="hscroll__count num" aria-hidden="true"><span data-hs-current>01</span> / 04</p>
+              <button class="hscroll__step" type="button" data-hs-prev aria-label="前の事業へ"><span aria-hidden="true">←</span><span class="hscroll__step-t">前へ</span></button>
+              <button class="hscroll__step" type="button" data-hs-next aria-label="次の事業へ"><span class="hscroll__step-t">次へ</span><span aria-hidden="true">→</span></button>
             </div>
+            <div class="hscroll__progress" aria-hidden="true"><span data-hs-fill></span></div>
+            <p class="sr-only" aria-live="polite" data-hs-status></p>
           </div>
-        </article>
 
-        <article class="svc" data-svc="1">
-          <h3 class="svc__heading">
-            <button class="svc__trigger grid" type="button" aria-expanded="false" aria-controls="svc-panel-2" id="svc-btn-2" data-cursor="OPEN">
-              <span class="svc__idx">02</span>
-              <span class="svc__title">JASS Palette</span>
-              <span class="svc__tag">インフルエンサー事業</span>
-              <span class="svc__toggle" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="svc__drawer" id="svc-panel-2" role="region" aria-labelledby="svc-btn-2">
-            <div class="svc__inner">
-              <div class="svc__body grid">
-                <p class="svc__label meta">Overview</p>
-                <p class="svc__lead">ASP事業と連動した、インフルエンサー活用による<strong>固定報酬型</strong>の集客支援。第三者視点での訴求によって、購買判断を後押しします。</p>
-                <div class="svc__fig">
-                  <div class="svc__frame">
-                    <picture>
-                      <source type="image/webp" srcset="assets/service-palette-720.webp 720w, assets/service-palette.webp 1448w" sizes="(min-width: 1200px) 38vw, (min-width: 768px) 56vw, 100vw">
-                      <img class="svc__img" src="assets/service-palette.png" alt="フロストガラスを抜けて、朱色の光が広がっていく様子" width="1448" height="1086" loading="lazy" decoding="async">
-                    </picture>
-                  </div>
-                  <p class="svc__cap meta" aria-hidden="true"><span>Fig. 02</span><span>Diffusion / 拡散</span></p>
-                </div>
-                <div class="svc__detail">
-                  <ul class="svc__points">
-                    <li><span>Model</span>固定報酬型のインフルエンサー施策</li>
-                    <li><span>Synergy</span>ASP事業（JASSNET）と連動した設計</li>
-                    <li><span>Why</span><div>購入・契約時にSNS口コミが影響する割合は <b class="num">55%</b></div></li>
-                  </ul>
-                  <div class="svc__actions">
-                    <a class="arrow-link" href="#contact" data-topic="advertiser" data-about="JASS Palette" data-cursor="WRITE"><span>インフルエンサー施策を相談する</span><span class="arrow-link__icon" aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
+          <div class="hscroll__viewport" data-hs-viewport>
+            <ol class="hscroll__track" data-hs-track>
 
-        <article class="svc" data-svc="2">
-          <h3 class="svc__heading">
-            <button class="svc__trigger grid" type="button" aria-expanded="false" aria-controls="svc-panel-3" id="svc-btn-3" data-cursor="OPEN">
-              <span class="svc__idx">03</span>
-              <span class="svc__title">JASS Digital Marketing</span>
-              <span class="svc__tag">LP制作・システム開発</span>
-              <span class="svc__toggle" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="svc__drawer" id="svc-panel-3" role="region" aria-labelledby="svc-btn-3">
-            <div class="svc__inner">
-              <div class="svc__body grid">
-                <p class="svc__label meta">Overview</p>
-                <p class="svc__lead">格安LP制作から、アフィリエイトタグの埋め込み、ASP出稿まで一貫対応。予約システムの開発も手がけます。</p>
-                <div class="svc__fig">
-                  <div class="svc__frame">
-                    <picture>
-                      <source type="image/webp" srcset="assets/service-digital-720.webp 720w, assets/service-digital.webp 1448w" sizes="(min-width: 1200px) 38vw, (min-width: 768px) 56vw, 100vw">
-                      <img class="svc__img" src="assets/service-digital.png" alt="黒と白の層が、朱色の接合部で噛み合う構造" width="1448" height="1086" loading="lazy" decoding="async">
-                    </picture>
+              <li class="panel" id="svc-1" data-panel="0" role="group" aria-roledescription="スライド" aria-labelledby="svc-t-1">
+                <article class="panel__inner">
+                  <div class="panel__fig">
+                    <div class="panel__frame">
+                      <picture>
+                        <source type="image/webp" srcset="assets/service-jassnet-720.webp 720w, assets/service-jassnet.webp 1448w" sizes="(min-width: 1024px) 42vw, 90vw">
+                        <img class="panel__img" src="assets/service-jassnet.png" alt="分岐点を朱色の一線が貫く、白と黒の二股の構造体" width="1448" height="1086" decoding="async">
+                      </picture>
+                    </div>
+                    <p class="panel__cap meta" aria-hidden="true"><span>Fig. 01</span><span>Branch / 分岐</span></p>
                   </div>
-                  <p class="svc__cap meta" aria-hidden="true"><span>Fig. 03</span><span>Joint / 接合</span></p>
-                </div>
-                <div class="svc__detail">
-                  <ul class="svc__points">
-                    <li><span>LP</span>格安LP制作 → アフィリエイトタグ埋め込み → ASP出稿を一貫対応</li>
-                    <li><span>System</span>予約システム開発</li>
-                    <li><span>Integration</span>HOT PEPPER BEAUTYとのデータ連携による予約重複防止に対応</li>
-                  </ul>
-                  <div class="svc__actions">
-                    <a class="arrow-link" href="#contact" data-topic="dev" data-about="JASS Digital Marketing" data-cursor="WRITE"><span>LP・システム開発を相談する</span><span class="arrow-link__icon" aria-hidden="true">→</span></a>
+                  <div class="panel__body">
+                    <p class="panel__meta meta"><span class="panel__idx">01 / 04</span><span class="panel__tag">ASP事業</span></p>
+                    <h3 class="panel__title" id="svc-t-1">JASSNET</h3>
+                    <p class="panel__lead">成果報酬型広告（アフィリエイトASP）プラットフォームの運営。広告主とアフィリエイター・メディアを仲介し、企業向けの集客・販促支援と、個人向けのアフィリエイト環境を提供します。</p>
+                    <ul class="svc__points">
+                      <li><span>For Advertisers</span>集客・販促支援。成果地点（Web申込・来店・本契約など）と広告費用を柔軟に調整</li>
+                      <li><span>For Media</span>メディア・アフィリエイター向けのアフィリエイト環境を提供</li>
+                      <li><span>Billing</span>1件の成果獲得ごとの後払い。常に約2倍のリターンに向けて広告費を調整</li>
+                    </ul>
+                    <div class="svc__actions">
+                      <a class="arrow-link" href="https://asp.jass-inc.com/" target="_blank" rel="noopener" data-cursor="↗"><span>JASSNET ポータルへ</span><span class="arrow-link__icon" aria-hidden="true">↗</span><span class="sr-only">（新しいタブで開きます）</span></a>
+                      <a class="arrow-link" href="#contact" data-topic="advertiser" data-about="JASSNET" data-cursor="WRITE"><span>広告出稿を相談する</span><span class="arrow-link__icon" aria-hidden="true">→</span></a>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
+                </article>
+              </li>
 
-        <article class="svc" data-svc="3">
-          <h3 class="svc__heading">
-            <button class="svc__trigger grid" type="button" aria-expanded="false" aria-controls="svc-panel-4" id="svc-btn-4" data-cursor="OPEN">
-              <span class="svc__idx">04</span>
-              <span class="svc__title">Commerce &amp; Advisory</span>
-              <span class="svc__tag">商品卸売・EC／コンサルティング</span>
-              <span class="svc__toggle" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="svc__drawer" id="svc-panel-4" role="region" aria-labelledby="svc-btn-4">
-            <div class="svc__inner">
-              <div class="svc__body grid">
-                <p class="svc__label meta">Overview</p>
-                <p class="svc__lead">日々の暮らしに寄り添う商品の卸売・EC販売と、顧問業・コンサルティング・人材マッチングを展開しています。</p>
-                <div class="svc__fig">
-                  <div class="svc__frame">
-                    <picture>
-                      <source type="image/webp" srcset="assets/service-commerce-720.webp 720w, assets/service-commerce.webp 1448w" sizes="(min-width: 1200px) 38vw, (min-width: 768px) 56vw, 100vw">
-                      <img class="svc__img" src="assets/service-commerce.png" alt="石材と金属の円柱が、朱色のシムを介して均衡する構成" width="1448" height="1086" loading="lazy" decoding="async">
-                    </picture>
+              <li class="panel" id="svc-2" data-panel="1" role="group" aria-roledescription="スライド" aria-labelledby="svc-t-2">
+                <article class="panel__inner">
+                  <div class="panel__fig">
+                    <div class="panel__frame">
+                      <picture>
+                        <source type="image/webp" srcset="assets/service-palette-720.webp 720w, assets/service-palette.webp 1448w" sizes="(min-width: 1024px) 42vw, 90vw">
+                        <img class="panel__img" src="assets/service-palette.png" alt="フロストガラスを抜けて、朱色の光が広がっていく様子" width="1448" height="1086" decoding="async">
+                      </picture>
+                    </div>
+                    <p class="panel__cap meta" aria-hidden="true"><span>Fig. 02</span><span>Diffusion / 拡散</span></p>
                   </div>
-                  <p class="svc__cap meta" aria-hidden="true"><span>Fig. 04</span><span>Balance / 均衡</span></p>
-                </div>
-                <div class="svc__detail">
-                  <ul class="svc__points">
-                    <li><span>Commerce</span>家庭用換気扇フィルターのEC販売</li>
-                    <li><span>Femcare</span>界面活性剤不使用の経血用洗剤（フェムケア商品）のEC販売</li>
-                    <li><span>Advisory</span>顧問業、コンサルティング事業、人材マッチング事業</li>
-                  </ul>
-                  <div class="svc__actions">
-                    <a class="arrow-link" href="#contact" data-topic="other" data-about="商品卸売・EC／コンサルティング" data-cursor="WRITE"><span>卸売・コンサルティングを相談する</span><span class="arrow-link__icon" aria-hidden="true">→</span></a>
+                  <div class="panel__body">
+                    <p class="panel__meta meta"><span class="panel__idx">02 / 04</span><span class="panel__tag">インフルエンサー事業</span></p>
+                    <h3 class="panel__title" id="svc-t-2">JASS Palette</h3>
+                    <p class="panel__lead">ASP事業と連動した、インフルエンサー活用による<strong>固定報酬型</strong>の集客支援。第三者視点での訴求によって、購買判断を後押しします。</p>
+                    <ul class="svc__points">
+                      <li><span>Model</span>固定報酬型のインフルエンサー施策</li>
+                      <li><span>Synergy</span>ASP事業（JASSNET）と連動した設計</li>
+                      <li><span>Why</span><div>購入・契約時にSNS口コミが影響する割合は <b class="num">55%</b></div></li>
+                    </ul>
+                    <div class="svc__actions">
+                      <a class="arrow-link" href="#contact" data-topic="advertiser" data-about="JASS Palette" data-cursor="WRITE"><span>インフルエンサー施策を相談する</span><span class="arrow-link__icon" aria-hidden="true">→</span></a>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
+                </article>
+              </li>
 
-      <!-- Floating pointer preview (desktop / fine pointer only, decorative) -->
-      <div class="svc-preview" aria-hidden="true" data-svc-preview>
-        <div class="svc-preview__card" data-preview="0">
-          <div class="svc-preview__bar"><p class="svc-preview__k">01 — Performance ASP</p><span class="svc-preview__n">01 / 04</span></div>
-          <div class="svc-preview__fig">
-            <picture>
-              <source type="image/webp" srcset="assets/service-jassnet-720.webp">
-              <img class="svc-preview__img" src="assets/service-jassnet.png" alt="" width="1448" height="1086" loading="lazy" decoding="async">
-            </picture>
+              <li class="panel" id="svc-3" data-panel="2" role="group" aria-roledescription="スライド" aria-labelledby="svc-t-3">
+                <article class="panel__inner">
+                  <div class="panel__fig">
+                    <div class="panel__frame">
+                      <picture>
+                        <source type="image/webp" srcset="assets/service-digital-720.webp 720w, assets/service-digital.webp 1448w" sizes="(min-width: 1024px) 42vw, 90vw">
+                        <img class="panel__img" src="assets/service-digital.png" alt="黒と白の層が、朱色の接合部で噛み合う構造" width="1448" height="1086" decoding="async">
+                      </picture>
+                    </div>
+                    <p class="panel__cap meta" aria-hidden="true"><span>Fig. 03</span><span>Joint / 接合</span></p>
+                  </div>
+                  <div class="panel__body">
+                    <p class="panel__meta meta"><span class="panel__idx">03 / 04</span><span class="panel__tag">LP制作・システム開発</span></p>
+                    <h3 class="panel__title" id="svc-t-3">JASS Digital Marketing</h3>
+                    <p class="panel__lead">格安LP制作から、アフィリエイトタグの埋め込み、ASP出稿まで一貫対応。予約システムの開発も手がけます。</p>
+                    <ul class="svc__points">
+                      <li><span>LP</span>格安LP制作 → アフィリエイトタグ埋め込み → ASP出稿を一貫対応</li>
+                      <li><span>System</span>予約システム開発</li>
+                      <li><span>Integration</span>HOT PEPPER BEAUTYとのデータ連携による予約重複防止に対応</li>
+                    </ul>
+                    <div class="svc__actions">
+                      <a class="arrow-link" href="#contact" data-topic="dev" data-about="JASS Digital Marketing" data-cursor="WRITE"><span>LP・システム開発を相談する</span><span class="arrow-link__icon" aria-hidden="true">→</span></a>
+                    </div>
+                  </div>
+                </article>
+              </li>
+
+              <li class="panel" id="svc-4" data-panel="3" role="group" aria-roledescription="スライド" aria-labelledby="svc-t-4">
+                <article class="panel__inner">
+                  <div class="panel__fig">
+                    <div class="panel__frame">
+                      <picture>
+                        <source type="image/webp" srcset="assets/service-commerce-720.webp 720w, assets/service-commerce.webp 1448w" sizes="(min-width: 1024px) 42vw, 90vw">
+                        <img class="panel__img" src="assets/service-commerce.png" alt="石材と金属の円柱が、朱色のシムを介して均衡する構成" width="1448" height="1086" decoding="async">
+                      </picture>
+                    </div>
+                    <p class="panel__cap meta" aria-hidden="true"><span>Fig. 04</span><span>Balance / 均衡</span></p>
+                  </div>
+                  <div class="panel__body">
+                    <p class="panel__meta meta"><span class="panel__idx">04 / 04</span><span class="panel__tag">商品卸売・EC／コンサルティング</span></p>
+                    <h3 class="panel__title" id="svc-t-4">Commerce &amp; Advisory</h3>
+                    <p class="panel__lead">日々の暮らしに寄り添う商品の卸売・EC販売と、顧問業・コンサルティング・人材マッチングを展開しています。</p>
+                    <ul class="svc__points">
+                      <li><span>Commerce</span>家庭用換気扇フィルターのEC販売</li>
+                      <li><span>Femcare</span>界面活性剤不使用の経血用洗剤（フェムケア商品）のEC販売</li>
+                      <li><span>Advisory</span>顧問業、コンサルティング事業、人材マッチング事業</li>
+                    </ul>
+                    <div class="svc__actions">
+                      <a class="arrow-link" href="#contact" data-topic="other" data-about="商品卸売・EC／コンサルティング" data-cursor="WRITE"><span>卸売・コンサルティングを相談する</span><span class="arrow-link__icon" aria-hidden="true">→</span></a>
+                    </div>
+                  </div>
+                </article>
+              </li>
+
+            </ol>
           </div>
-          <p class="svc-preview__t">広告主 × メディアを、成果でつなぐ。</p>
-        </div>
-        <div class="svc-preview__card" data-preview="1">
-          <div class="svc-preview__bar"><p class="svc-preview__k">02 — Influencer</p><span class="svc-preview__n">02 / 04</span></div>
-          <div class="svc-preview__fig">
-            <picture>
-              <source type="image/webp" srcset="assets/service-palette-720.webp">
-              <img class="svc-preview__img" src="assets/service-palette.png" alt="" width="1448" height="1086" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <p class="svc-preview__t">固定報酬型 × 第三者視点の訴求。</p>
-        </div>
-        <div class="svc-preview__card" data-preview="2">
-          <div class="svc-preview__bar"><p class="svc-preview__k">03 — LP &amp; System</p><span class="svc-preview__n">03 / 04</span></div>
-          <div class="svc-preview__fig">
-            <picture>
-              <source type="image/webp" srcset="assets/service-digital-720.webp">
-              <img class="svc-preview__img" src="assets/service-digital.png" alt="" width="1448" height="1086" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <p class="svc-preview__t">LP → タグ実装 → 出稿まで一貫。</p>
-        </div>
-        <div class="svc-preview__card" data-preview="3">
-          <div class="svc-preview__bar"><p class="svc-preview__k">04 — Commerce</p><span class="svc-preview__n">04 / 04</span></div>
-          <div class="svc-preview__fig">
-            <picture>
-              <source type="image/webp" srcset="assets/service-commerce-720.webp">
-              <img class="svc-preview__img" src="assets/service-commerce.png" alt="" width="1448" height="1086" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <p class="svc-preview__t">暮らしの商品と、経営の伴走を。</p>
         </div>
       </div>
     </section>
@@ -410,6 +361,16 @@
             </fieldset>
 
             <div class="sim__viz" aria-hidden="true">
+              <!-- 3D perspective gate corridor: the vermilion gate slides to the selected conversion point -->
+              <div class="gate3d" data-gate3d>
+                <div class="gate3d__scene" data-gate3d-scene>
+                  <div class="gate3d__floor"><span></span></div>
+                  <div class="gate3d__frame" data-g="web"><span class="gate3d__label">Web申込</span></div>
+                  <div class="gate3d__frame" data-g="visit"><span class="gate3d__label">来店</span></div>
+                  <div class="gate3d__frame" data-g="contract"><span class="gate3d__label">本契約</span></div>
+                  <div class="gate3d__signal"><span class="gate3d__signal-face"></span><span class="gate3d__signal-tag">¥ 成果</span></div>
+                </div>
+              </div>
               <ol class="sim__stages">
                 <li>表示</li><li>クリック</li><li data-stage="web">Web申込</li><li data-stage="visit">来店</li><li data-stage="contract">本契約</li>
               </ol>
@@ -501,6 +462,13 @@
           <span class="mask"><span class="line"><span>Market Proof</span></span></span>
           <span class="mask market__count" aria-hidden="true"><span class="line"><span>(05)</span></span></span>
         </h2>
+      </div>
+
+      <!-- Kinetic data ribbon: two bands slide in opposite directions, driven only by vertical scroll
+           (no autoplay loop — WCAG 2.2.2). Decorative duplicate of the verified figures listed below. -->
+      <div class="ribbon" aria-hidden="true" data-ribbon>
+        <div class="ribbon__row ribbon__row--a"><div class="ribbon__line" data-ribbon-line="a"><span class="ribbon__set"><span class="ribbon__item"><b class="num">4,116</b><span>億円 (2023 · 前年比 ▲7.3%)</span></span><span class="ribbon__item"><b class="num">5,639</b><span>億円 (2026 Forecast)</span></span><span class="ribbon__item"><b class="num">55%</b><span>SNS口コミ影響</span></span><span class="ribbon__item"><b class="num">200</b><span>万サイト</span></span><span class="ribbon__item"><b class="num">500</b><span>万人</span></span></span><span class="ribbon__set"><span class="ribbon__item"><b class="num">4,116</b><span>億円 (2023 · 前年比 ▲7.3%)</span></span><span class="ribbon__item"><b class="num">5,639</b><span>億円 (2026 Forecast)</span></span><span class="ribbon__item"><b class="num">55%</b><span>SNS口コミ影響</span></span><span class="ribbon__item"><b class="num">200</b><span>万サイト</span></span><span class="ribbon__item"><b class="num">500</b><span>万人</span></span></span><span class="ribbon__set"><span class="ribbon__item"><b class="num">4,116</b><span>億円 (2023 · 前年比 ▲7.3%)</span></span><span class="ribbon__item"><b class="num">5,639</b><span>億円 (2026 Forecast)</span></span><span class="ribbon__item"><b class="num">55%</b><span>SNS口コミ影響</span></span><span class="ribbon__item"><b class="num">200</b><span>万サイト</span></span><span class="ribbon__item"><b class="num">500</b><span>万人</span></span></span></div></div>
+        <div class="ribbon__row ribbon__row--b"><div class="ribbon__line" data-ribbon-line="b"><span class="ribbon__set"><span class="ribbon__item"><span>SNS口コミ</span><b class="num">55%</b></span><span class="ribbon__item"><span>ASP登録</span><b class="num">200万サイト</b></span><span class="ribbon__item"><span>アフィリエイター</span><b class="num">500万人</b></span><span class="ribbon__item"><span>2023 実績</span><b class="num">4,116億円</b></span><span class="ribbon__item"><span>2026 予測</span><b class="num">5,639億円</b></span></span><span class="ribbon__set"><span class="ribbon__item"><span>SNS口コミ</span><b class="num">55%</b></span><span class="ribbon__item"><span>ASP登録</span><b class="num">200万サイト</b></span><span class="ribbon__item"><span>アフィリエイター</span><b class="num">500万人</b></span><span class="ribbon__item"><span>2023 実績</span><b class="num">4,116億円</b></span><span class="ribbon__item"><span>2026 予測</span><b class="num">5,639億円</b></span></span><span class="ribbon__set"><span class="ribbon__item"><span>SNS口コミ</span><b class="num">55%</b></span><span class="ribbon__item"><span>ASP登録</span><b class="num">200万サイト</b></span><span class="ribbon__item"><span>アフィリエイター</span><b class="num">500万人</b></span><span class="ribbon__item"><span>2023 実績</span><b class="num">4,116億円</b></span><span class="ribbon__item"><span>2026 予測</span><b class="num">5,639億円</b></span></span></div></div>
       </div>
 
       <!-- Block A: Market Scale -->

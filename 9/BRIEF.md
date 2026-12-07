@@ -73,3 +73,41 @@ Locomotive の象徴的なエレクトリックアクセント（`#312DFB`）の
 - 外部依存最小限（Google Fonts のみ。JS/CSSフレームワーク不要のクリーンな Vanilla 実装）
 - アクセシビリティ（キーボード操作、ARIA属性、`prefers-reduced-motion`、コントラスト比 WCAG AA）とレスポンシブ（390px〜1440px+、横スクロール禁止）を完全担保。
 - ブラウザ実測確認（ローカルサーバーで開いてコンソールエラー0・崩れなしを確認）。
+
+
+---
+
+## 5. v2 拡張仕様 — 3Dアニメーション・空間奥行き・横スライド（Spatial Swiss Kinetic）
+
+ベースライン（`git tag: v9-locomotive-baseline`）のスイス・キネティック美学（12カラム Col-7縦軸・角丸 `0px`・`2px` 罫線・`#141416` / `#fafafc` / `#fd6262`・Codex生成ビジュアル5点・公式事実厳守）を維持したまま、以下の4つの先進的な空間演出を統合する。
+
+### 5.1 3D Perspective Depth Hero（3D空間カメラ＆3D透視投影Canvas）
+- `.hero` を真の3Dステージ（`perspective: 1400px` / `transform-style: preserve-3d`）として多層化：
+  - 奥レイヤー：`assets/hero-atmosphere.png`（建築空間背景）
+  - 中間レイヤー：**3D透視投影（Perspective 3D Projection）版 `.hero__canvas`**（3D空間の建築ワイヤーフレーム格子＋奥から手前へ空間カーブを描く朱色の成果分岐3Dリボン＆ノード `Web申込 / 来店 / 本契約 / ≈ 2× RETURN`）
+  - 手前レイヤー：巨大 Display 見出しと CTA レール
+- デスクトップ（`pointer: fine`）ではポインター移動に対してカメラが繊細に3Dパン＆チルト（過度な酔いを防ぐ ±2.5〜3.5deg の抑制設計）、スクロールで奥行き方向（Z軸）へ緩やかに抜ける深度パララックスを付与。
+
+### 5.2 Services (04) — 縦スクロール連動「横スライド・3Dギャラリー」
+- **デスクトップ（`>= 1024px`・`prefers-reduced-motion: no-preference`）**：
+  - Chapter 03 を高さのあるスクロールトラック（例 `height: 360svh`）＋内部の `position: sticky; top: 0; height: 100svh` ステージとして構成し、**縦スクロールに連動して4つの事業パネル（`01 JASSNET` / `02 JASS Palette` / `03 JASS Digital Marketing` / `04 Commerce & Advisory`）が横方向へ滑らかにスライド**する。
+  - 各パネルは Codex 生成の4点の建築アートビジュアル（4:3、2px黒枠）と事業詳細・導線を1画面に美しく統合。
+  - スライドが画面の右から進入→中央フォーカス→左へ退出する進行度に応じて、**3D遠近傾斜（`rotateY`）・スケール・Z奥行き・内部写真の逆方向視差パララックス**が滑らかに連動する。
+  - ステージ上部に 4事業クイックジャンプナビ（クリックで該当スクロール位置へ滑らかに移動）＋横進行プログレスバー＋キーボード操作（`←` / `→` / Tab）を完備。
+- **モバイル／タブレット（`< 1024px`）および `prefers-reduced-motion: reduce`**：
+  - 無理な縦スクロールジャックを行わず、ネイティブにスワイプ・操作できる **横スライドカルーセル（`overflow-x: auto; scroll-snap-type: x mandatory`）**＋「前へ / 次へ」ボタン＋現在スライドインジケーターに自動切り替え。
+  - 対応ブラウザでは `@supports ((animation-timeline: view()) and (animation-range: entry))` による `animation-timeline: view(inline)` 3Dスライド連動アニメーションを適用（非対応時は滑らかなフォールバック）。
+
+### 5.3 Manifesto & Performance Model — 多層深度パララックス＆3D成果ゲート
+- **Chapter 02 (Manifesto)**：背景の巨大な構造タイポグラフィ（`1 : 2×`）と前景の `1 → 2×` モニュメントがスクロールで異なる速度で交差する多層深度パララックス（CSS Scroll-Driven Animations `@supports ((animation-timeline: view()) and (animation-range: entry))` 優先＋非対応ブラウザ向け軽量 JS フォールバック）。
+- **Chapter 04 (Performance Model)**：成果地点セレクター（`Web申込` / `来店` / `本契約`）に **3Dパースペクティブ表現** を組み込み、成果地点を切り替えると3D空間上の朱色ゲートフレームとレイヤーが立体的にスライド遷移し、ポインターホバーで繊細な3Dチルトが応答する。
+
+### 5.4 Market Proof (05) — スクロール連動・逆方向横スライド帯＆3Dリビール
+- Chapter 05 の導入に、縦スクロール量にのみ連動して上下2段が逆方向へ横スライドする **キネティック・データ・リボン**（公式事実の数値のみ：`4,116億円 (2023)` / `5,639億円 (2026 Forecast)` / `SNS口コミ 55%` / `200万サイト` / `500万人`）を配置（自動再生ループしないため WCAG 2.2.2 準拠）。
+- 棒グラフおよびデータブロックに、画面進入時の控えめな3D起き上がり（`perspective` + `rotateX`）リビールを適用。
+
+### 5.5 モダンWeb・パフォーマンス・アクセシビリティ基準（Modern Web Guidance 準拠）
+- アニメーションは Compositor スレッドで完結する `transform` / `opacity` / `clip-path` のみを使用。
+- CSS Scroll-Driven Animations を使う箇所は必ず `@supports ((animation-timeline: view()) and (animation-range: entry))` で判定し、`animation-timeline` / `animation-range` は `animation` ショートハンドの後に宣言する（`scroll-timeline-polyfill` は不使用）。
+- `@media (prefers-reduced-motion: reduce)` ではすべての3D傾斜・パララックス・横スライドジャックを解除し、全コンテンツが即座に閲覧・操作できる静的＆スナップ状態にする。
+- ページ全体の横スクロール（`document.documentElement.scrollWidth > window.innerWidth`）は引き続き **0px（厳禁）**。

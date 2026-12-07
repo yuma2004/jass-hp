@@ -226,3 +226,16 @@ Locomotive's signature tension comes from pairing an **ultra-refined high-contra
 * **Never imitate generic agency templates:** No rounded purple cards, no stock office photos, no fake 5-star testimonials, no fabricated client logos (公式サイトでは `coming soon...`).
 * **Keep the Col-7 Vertical Spine razor-sharp:** Notice how Locomotive aligns the header navigation, right editorial text blocks, indexed article lists, and footer columns along the exact same `50%` vertical axis (`grid-column: 7 / 13`). Preserving this single architectural spine is what makes the layout feel effortlessly expensive.
 * **Balance English elegance with Japanese clarity:** Display titles and structural anchors can pair refined English labels (`JASSNET`, `Your Sales Growth Partner.`, `Services`, `Market Proof (05)`) with immediate, authoritative Japanese headlines and copy so Japanese B2B decision-makers grasp JASS's exact value proposition within 3 seconds.
+
+---
+
+## 7. v2 Spatial Motion Layer (Spatial Swiss Kinetic)
+
+The v2 layer adds depth without changing the Swiss grammar (0px radius, 2px rules, `#141416` / `#fafafc` / `#fd6262`, Col-7 spine). Depth is expressed through *planes and rules*, never glow.
+
+* **Hero 3D stage:** `.hero` is the camera (`perspective: 1400px`). `.hero__depth` (`preserve-3d`) holds the atmosphere plate at `translateZ(-280px)` (with its protective shade, so copy contrast never shifts) and the projected canvas at `translateZ(-40px)`. The canvas performs true `x, y, z → screen` projection of a wireframe hall and a twisting matte vermilion ribbon through `Web申込 / 来店 / 本契約` to `≈ 2× RETURN`. Fine pointers get ±2.5deg tilt; scroll dollies the camera along Z. Copy stays un-rotated (front layer, counter-parallax only).
+* **Services horizontal stage:** ≥1024px with motion allowed, `.hscroll.is-pinned` pins a `100svh` stage and maps vertical scroll to horizontal travel with a short dwell per panel; panels tilt `rotateY(±17deg)`, recede in Z and their photo drifts inversely. The pin only engages when every panel fits (otherwise, and below 1024px or with reduced motion, a native `scroll-snap` carousel with prev/next and `view(inline)` 3D is used). Quick-jump tabs, `← / → / Home / End` and Tab-focus all navigate.
+* **Manifesto depth:** outlined `1 : 2×` structural type (back) drifts slower than the `1 → 2×` monument (front) via a named view timeline.
+* **Performance Model:** `.gate3d` corridor of 2px-ruled frames in perspective; the vermilion gate slides through Z to the selected conversion point; fine-pointer hover adds a restrained tilt.
+* **Market Proof:** two-band data ribbon moving in opposite directions, driven only by scroll (no autoplay, WCAG 2.2.2); bars and data rows "stand up" from `rotateX(34deg)` on entry.
+* **Rules:** animate only `transform` / `opacity` / `clip-path`; scroll-driven CSS lives inside `@supports ((animation-timeline: view()) and (animation-range: entry))` with `animation-timeline` / `animation-range` after the `animation` shorthand, plus a light JS fallback; `prefers-reduced-motion: reduce` removes every tilt, parallax and the scroll-jack.

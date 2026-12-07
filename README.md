@@ -13,7 +13,7 @@
 | [`3/`](3/) | **JASS Reimagined / 脱テンプレート・エディトリアル** | 全幅ワードマーク・写真モザイク・データポスター・斜めスライス事業展示のエディトリアル構成（[詳細](3/BRIEF.md)） |
 | [`4/`](4/) | **JASS Live Media Engine / 事業直結3D・WebGL** | ローカルThree.jsとカスタムGLSLで全6シーン（3Dメディアウォール・成果ゲート・日本列島アドネットワーク・4事業3Dポッド・伴走フロー・東京⇄大阪アーク）を描画（[詳細](4/BRIEF.md)） |
 | [`5/`](5/) | **JASS Bifurcation & Craft / 分岐と倍増のフラット3D** | ASP事業「JASSNET」を主軸に、フラット3トーン幾何学3D（分岐ゲート・ズームスルー / アウトライン充填台帳 / 白反転ベントー / JASSNETアイソメ橋梁 / 3Dルーバー）で構築（[詳細](5/BRIEF.md) / [デザイン仕様](5/DESIGN.md)） |
-| [`9/`](9/) | **JASS Swiss Kinetic Editorial / Locomotiveインスパイア** | Locomotiveの実測デザイン言語（12カラムCol-7縦軸・角丸0px・2px水平罫線の巨大セリフ行リスト・`#141416`×`#fafafc`×`#fd6262`全面メニュー）にCodex生成の建築ビジュアル5点を統合しClaude Opus 5.5で実装（[詳細](9/BRIEF.md) / [デザイン仕様](9/DESIGN.md)） |
+| [`9/`](9/) | **JASS Spatial Swiss Kinetic / Locomotive×3D奥行き・横スライド** | Locomotiveの実測スイスグリッドに3D透視投影ヒーロー・縦スクロール連動3D横スライドServices（モバイルはスナップカルーセル）・3D成果ゲート・逆方向データリボンとCodex建築ビジュアル5点を統合しClaude Opus 5.5で実装（[詳細](9/BRIEF.md) / [デザイン仕様](9/DESIGN.md)） |
 
 ---
 
