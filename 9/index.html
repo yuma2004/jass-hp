@@ -10,7 +10,7 @@
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" type="image/webp" href="assets/hero-atmosphere.webp" imagesrcset="assets/hero-atmosphere-960.webp 960w, assets/hero-atmosphere.webp 1672w" imagesizes="(max-aspect-ratio: 16/9) 200vh, 100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/studio-architecture.webp" imagesrcset="assets/studio-architecture-960.webp 960w, assets/studio-architecture.webp 1376w" imagesizes="(max-aspect-ratio: 16/9) 200vh, 100vw" fetchpriority="high">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <!-- Hero 3D: local Three.js r187 ES modules (no CDN). hero3d.js imports them only after load + idle. -->
@@ -126,13 +126,13 @@
   <main id="main" tabindex="-1">
 
     <!-- ============================================================
-         01 — Hero: Three.js PBR sculpture field (poster = photograph)
+         01 — Hero: Spatial Editorial Media Showcase (Three.js r187)
          ============================================================ -->
     <section class="hero" data-theme="dark" aria-labelledby="hero-title">
       <div class="hero__stage" aria-hidden="true">
         <picture>
-          <source type="image/webp" srcset="assets/hero-atmosphere-960.webp 960w, assets/hero-atmosphere.webp 1672w" sizes="(max-aspect-ratio: 16/9) 200vh, 100vw">
-          <img class="hero__poster" src="assets/hero-atmosphere.png" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+          <source type="image/webp" srcset="assets/studio-architecture-960.webp 960w, assets/studio-architecture.webp 1376w" sizes="(max-aspect-ratio: 16/9) 200vh, 100vw">
+          <img class="hero__poster" src="assets/studio-architecture.jpg" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
         </picture>
         <canvas class="hero__gl" data-hero-gl></canvas>
         <div class="hero__shade"></div>
@@ -141,7 +141,7 @@
       <div class="hero__body grid">
         <p class="hero__sig" lang="en">Your Sales Growth Partner.</p>
         <h1 class="hero__title" id="hero-title"><span class="hero__line">広告費は、</span><span class="hero__line">成果が出てから払う。</span></h1>
-        <p class="hero__sub">かけた広告費の<em>約2倍</em>の売上リターンを目標に、成果地点から1社ずつ設計します。</p>
+        <p class="hero__sub">成果報酬型ASP「JASSNET」を軸に、Web申込や来店などの成果地点を1社ずつ設計。かけた広告費の<em>約2倍</em>の売上リターンを目標に伴走します。</p>
         <div class="hero__ctas">
           <a class="hero__cta" href="#contact" data-topic="advertiser" data-cursor="WRITE"><span>成果地点を相談する</span><span class="hero__cta-icon" aria-hidden="true">→</span></a>
           <a class="hero__more" href="#services"><span>4つの事業を見る</span><span aria-hidden="true">↓</span></a>
@@ -151,6 +151,7 @@
       <div class="hero__foot grid">
         <p class="meta">EST. 2024</p>
         <p class="meta">Tokyo · Osaka</p>
+        <p class="hero__focus meta" data-hero-focus aria-hidden="true"><span class="hero__focus-dot"></span><span class="num" data-hero-focus-idx>01</span><span data-hero-focus-name>Brand Campaign</span></p>
         <a class="hero__scroll meta" href="#manifesto">Scroll <span aria-hidden="true">↓</span></a>
       </div>
     </section>
@@ -192,6 +193,15 @@
       </div>
 
       <div class="manifesto__statement grid">
+        <figure class="manifesto__visual" data-reveal>
+          <div class="editorial-frame">
+            <picture>
+              <source type="image/webp" srcset="assets/media-growth-720.webp 720w, assets/media-growth.webp 1200w" sizes="(min-width: 960px) 42vw, 100vw">
+              <img src="assets/media-growth.jpg" alt="黒と白の石材が階段状に上昇し、朱色の光が一筋に貫く建築彫刻" width="1200" height="896" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <figcaption class="editorial-cap meta" aria-hidden="true"><span>Fig. 00</span><span>Growth Architecture</span></figcaption>
+        </figure>
         <p class="statement" data-scrub>成果地点も、広告費も、最初に決めきらなくていい。走りながら、1社ごとに組み替えていく。</p>
       </div>
 
@@ -557,6 +567,15 @@
         <div class="profile__aside">
           <p class="profile__wordmark" aria-hidden="true">株式会社JASS</p>
           <p class="profile__sig" lang="en">Your Sales Growth Partner.</p>
+          <figure class="profile__visual" data-reveal>
+            <div class="editorial-frame editorial-frame--wide">
+              <picture>
+                <source type="image/webp" srcset="assets/studio-architecture-960.webp 960w, assets/studio-architecture.webp 1376w" sizes="(min-width: 960px) 40vw, 100vw">
+                <img src="assets/studio-architecture.jpg" alt="コンクリートとガラスの空間に朱色の光が差し込む現代建築イメージ" width="1376" height="768" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption class="editorial-cap meta" aria-hidden="true"><span>Tokyo · Osaka</span><span>Brand Visual</span></figcaption>
+          </figure>
         </div>
         <dl class="profile__list">
           <div class="profile__row"><dt>社名</dt><dd>株式会社JASS<br><span class="profile__sub">JASS, inc. / Japan All System Service / 日本総合システムサービス</span></dd></div>
