@@ -3,27 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>【FV 案A】株式会社JASS（JASS, inc.）｜Your Sales Growth Partner.</title>
+  <title>株式会社JASS（JASS, inc.）｜Your Sales Growth Partner.</title>
   <meta name="description" content="株式会社JASSは、成果報酬型広告ASP「JASSNET」を中心に、インフルエンサー事業、LP制作・システム開発、商品卸売・EC／コンサルティングを展開。かけた広告費の約2倍の売上リターンを目標に、成果地点から1社ずつ設計します。">
   <meta name="theme-color" content="#141416">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/fv-variants.css">
   <!-- FV 3D: local Three.js r187 ES modules (no CDN) -->
   <script type="importmap">{"imports":{"three":"./js/vendor/three.module.js"}}</script>
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
-      try {
-        var q = new URLSearchParams(location.search);
-        if (q.get('clean') === '1' || sessionStorage.getItem('jass-fvx-off') === '1') d.classList.add('fvx-off');
-      } catch (e) {}
       window.setTimeout(function () { if (!window.__jassReady) d.classList.remove('js'); }, 3000);
     })();
   </script>
@@ -58,16 +52,6 @@
     </div>
   </header>
 
-  <!-- FV comparison switcher (hide with ?clean=1 or ×) -->
-  <nav class="fvx" data-fvx aria-label="ファーストビュー案の比較切替">
-    <span class="fvx__k">FV比較</span>
-    <a href="fv-a.html" aria-current="page">案A<span class="fvx__d">Kinetic Editorial</span></a>
-    <a href="fv-b.html">案B<span class="fvx__d">Ad-Network 3D</span></a>
-    <a href="fv-c.html">案C<span class="fvx__d">Prism Billboard</span></a>
-    <a href="index.html">現行v6</a>
-    <button class="fvx__x" type="button" data-fvx-close aria-label="比較バーを隠す">×</button>
-  </nav>
-
   <!-- ============================================================
        Full-screen vermilion menu takeover
        ============================================================ -->
@@ -99,87 +83,42 @@
   <main id="main" tabindex="-1">
 
     <!-- ============================================================
-         FV 案A — Kinetic Editorial Campaign Stage
-         Four creative formats (16:9 web / 9:16 reel / 4:5 LP / 1:1 EC)
-         float in CSS 3D depth; the rail below re-focuses the "camera".
+         FV 案B — Spatial Ad-Network 3D (Three.js r187)
+         Point-cloud globe of media / affiliators / consumers, vermilion
+         arcs carrying pulses, all converging on the JASSNET core.
          ============================================================ -->
-    <section class="fva" data-theme="dark" data-fva aria-labelledby="fv-title">
-      <div class="fva__bg" aria-hidden="true"></div>
+    <section class="fvb" data-theme="dark" data-fvb data-mode="network" aria-labelledby="fv-title">
+      <div class="fvb__fallback" aria-hidden="true"></div>
+      <div class="fvb__gl" data-fvb-gl aria-hidden="true"></div>
+      <div class="fvb__vignette" aria-hidden="true"></div>
+      <span class="fvb__core-label" data-fvb-core aria-hidden="true">JASSNET CORE</span>
 
-      <div class="fva__stage" data-fva-stage aria-hidden="true">
-        <div class="fva__space" data-fva-space>
-          <figure class="fva__frame fva__frame--wide is-on" data-fva-frame="0">
-            <div class="fva__card">
-              <div class="fva__media"><img src="assets/media-growth.webp" alt="" width="1200" height="896" decoding="async" fetchpriority="high"></div>
-              <div class="fva__dim"></div><div class="fva__scrim"></div>
-              <div class="fva__chrome"><span class="fva__dots"><i></i><i></i><i></i></span><span class="fva__url"></span><span class="fva__track"></span></div>
-              <p class="fva__kw"><span>JASSNET</span><span><em>ASP</em></span></p>
-              <div class="fva__sheen"></div>
-            </div>
-            <figcaption class="fva__fmt">16:9 — Web Campaign</figcaption>
-          </figure>
-          <figure class="fva__frame fva__frame--reel" data-fva-frame="1">
-            <div class="fva__card">
-              <div class="fva__media"><img src="assets/media-social.webp" alt="" width="896" height="1200" decoding="async"></div>
-              <div class="fva__dim"></div><div class="fva__scrim"></div>
-              <div class="fva__chrome"><span class="fva__bar"><i></i><i></i><i></i></span><span class="fva__tag">PR</span></div>
-              <p class="fva__kw"><span>SNS</span><span><em>REACH</em></span></p>
-              <div class="fva__sheen"></div>
-            </div>
-            <figcaption class="fva__fmt">9:16 — SNS Reel</figcaption>
-          </figure>
-          <figure class="fva__frame fva__frame--lp" data-fva-frame="2">
-            <div class="fva__card">
-              <div class="fva__media"><img src="assets/media-campaign.webp" alt="" width="896" height="1200" decoding="async"></div>
-              <div class="fva__dim"></div><div class="fva__scrim"></div>
-              <div class="fva__chrome"><span class="fva__lpbar"><b></b><i></i></span><span class="fva__lpcta"></span></div>
-              <p class="fva__kw"><span>LP &amp;</span><span><em>SYSTEM</em></span></p>
-              <div class="fva__sheen"></div>
-            </div>
-            <figcaption class="fva__fmt">4:5 — Landing Page</figcaption>
-          </figure>
-          <figure class="fva__frame fva__frame--sq" data-fva-frame="3">
-            <div class="fva__card">
-              <div class="fva__media"><img src="assets/service-commerce.webp" alt="" width="1448" height="1086" decoding="async"></div>
-              <div class="fva__dim"></div><div class="fva__scrim"></div>
-              <div class="fva__chrome"><span class="fva__tag">EC</span></div>
-              <p class="fva__kw"><span>COM–</span><span><em>MERCE</em></span></p>
-              <div class="fva__sheen"></div>
-            </div>
-            <figcaption class="fva__fmt">1:1 — Commerce Visual</figcaption>
-          </figure>
-        </div>
-        <div class="fva__reticle" data-fva-reticle><i></i><i></i><i></i><i></i><b data-fva-reticle-label>NOW — 01 ASP / JASSNET</b></div>
+      <div class="fvb__legend" aria-hidden="true">
+        <span><i></i>メディア・アフィリエイター</span>
+        <span><i class="s"></i>広告配信・成果</span>
+        <span><i class="c"></i>JASSNET</span>
       </div>
 
-      <div class="fva__inner" data-fv-reveal>
-        <div class="fva__now">
-          <p class="fva__kicker fv-rise"><span lang="en">Your Sales Growth Partner.</span><i aria-hidden="true"></i><span>成果報酬型広告・デジタルマーケティング</span></p>
-          <div class="fva__chapter fv-rise" data-fva-chapter aria-hidden="true">
-            <p class="fva__chapter-n num">NOW SHOWING — <b data-fva-chapter-n>01</b> / 04</p>
-            <p class="fva__chapter-t" data-fva-chapter-t>ASP / JASSNET</p>
-            <p class="fva__chapter-d" data-fva-chapter-d>成果報酬型広告（アフィリエイトASP）。広告主とメディア・アフィリエイターをつなぎます。</p>
-          </div>
-        </div>
-
-        <h1 class="fva__title" id="fv-title"><span class="fv-l"><span>広告費は、</span></span><span class="fv-l fv-l--2"><span>成果が出て</span></span><span class="fv-l fv-l--3"><span>から払う。</span></span></h1>
-
-        <div class="fva__side fv-rise">
-          <p class="fva__lead">メディア・SNS・LPまで、広告の届け方を一気通貫で。Web申込・来店・本契約のうち「どこを成果にするか」を1社ずつ設計し、かけた広告費の<strong>約2倍の売上リターン（目標）</strong>に向けて伴走します。</p>
-          <div class="fva__ctas">
+      <div class="fvb__inner" data-fv-reveal>
+        <div class="fvb__copy">
+          <p class="fvb__sig fv-rise" lang="en">Your Sales Growth Partner.</p>
+          <h1 class="fvb__title" id="fv-title"><span class="fv-l"><span>広告費は、</span></span><span class="fv-l fv-l--2"><span>成果が出て</span></span><span class="fv-l fv-l--3"><span>から<em>払う。</em></span></span></h1>
+          <p class="fvb__lead fv-rise">成果報酬型ASP「JASSNET」が、多数のメディア・アフィリエイターを通じて広告を届け、成果が出た分だけ後払い。かけた広告費の<strong>約2倍の売上リターンを目標</strong>に、成果地点を1社ずつ設計します。</p>
+          <div class="fvb__ctas fv-rise">
             <a class="fv-cta" href="#contact" data-topic="advertiser" data-cursor="WRITE"><span>成果地点を相談する</span><span class="fv-cta__i" aria-hidden="true">→</span></a>
             <a class="fv-more" href="#services"><span>4つの事業を見る</span><span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
 
-      <div class="fva__rail" role="group" aria-label="事業領域を切り替える">
-        <button class="fva__tab" type="button" aria-pressed="true" data-fva-tab="0"><span class="fva__tab-n num">01</span><span class="fva__tab-t">ASP<span class="x"> / JASSNET</span></span><span class="fva__tab-s">成果報酬型広告プラットフォーム</span></button>
-        <button class="fva__tab" type="button" aria-pressed="false" data-fva-tab="1"><span class="fva__tab-n num">02</span><span class="fva__tab-t">SNS<span class="x"> / Palette</span></span><span class="fva__tab-s">インフルエンサー拡散</span></button>
-        <button class="fva__tab" type="button" aria-pressed="false" data-fva-tab="2"><span class="fva__tab-n num">03</span><span class="fva__tab-t">LP<span class="x"> &amp; System</span></span><span class="fva__tab-s">LP制作・予約システム開発</span></button>
-        <button class="fva__tab" type="button" aria-pressed="false" data-fva-tab="3"><span class="fva__tab-n num">04</span><span class="fva__tab-t">EC<span class="x"> / Commerce</span></span><span class="fva__tab-s">EC販売・コンサルティング</span></button>
+      <div class="fvb__dock">
+        <div class="fvb__modes" role="group" aria-label="3Dネットワークの表示モード">
+          <button class="fvb__mode" type="button" aria-pressed="true" data-fvb-mode="network"><span class="fvb__mode-n num">01</span><span class="fvb__mode-t">配信ネットワーク</span></button>
+          <button class="fvb__mode" type="button" aria-pressed="false" data-fvb-mode="social"><span class="fvb__mode-n num">02</span><span class="fvb__mode-t">SNS拡散</span></button>
+          <button class="fvb__mode" type="button" aria-pressed="false" data-fvb-mode="converge"><span class="fvb__mode-n num">03</span><span class="fvb__mode-t">成果地点集束</span></button>
+        </div>
+        <p class="fvb__cap" data-fvb-cap aria-live="polite"><b data-fvb-cap-k>DISTRIBUTION</b><span data-fvb-cap-t>多数のメディアと、数千〜数万フォロワーを持つアフィリエイターを通じて、広告を「広く」「深く」届けます。</span></p>
       </div>
-      <p class="sr-only" aria-live="polite" data-fva-live></p>
     </section>
 
     <!-- ============================================================
@@ -528,37 +467,33 @@
               <label class="sim__opt"><input type="radio" name="gate" value="contract"><span>本契約</span></label>
             </fieldset>
 
-            <div class="sim__viz">
-              <div class="funnel" data-funnel-wrap>
-                <canvas class="funnel__cv" data-funnel aria-hidden="true"></canvas>
-                <p class="funnel__hint" aria-hidden="true"><span class="funnel__hint-l">朱色のゲートをドラッグ、またはクリック</span><span class="funnel__hint-s">ゲートをドラッグ</span></p>
-              </div>
-              <ol class="sim__stages" aria-hidden="true">
-                <li>表示</li><li>クリック</li><li data-stage="web">Web申込</li><li data-stage="visit">来店</li><li data-stage="contract">本契約</li>
+            <div class="ladder" data-ladder>
+              <div class="ladder__stage">
+              <span class="ladder__gate" aria-hidden="true"><span class="ladder__gate-tag">成果地点</span></span>
+              <ol class="ladder__cols" aria-hidden="true">
+                <li class="ladder__col" style="--h: 100%"><button type="button" class="ladder__hit" tabindex="-1" disabled><i class="ladder__bar"></i><span class="ladder__name">表示</span></button></li>
+                <li class="ladder__col" style="--h: 64%"><button type="button" class="ladder__hit" tabindex="-1" disabled><i class="ladder__bar"></i><span class="ladder__name">クリック</span></button></li>
+                <li class="ladder__col" style="--h: 40%" data-stage="web"><button type="button" class="ladder__hit" tabindex="-1" data-pick="web"><i class="ladder__bar"></i><span class="ladder__name">Web申込</span></button></li>
+                <li class="ladder__col" style="--h: 26%" data-stage="visit"><button type="button" class="ladder__hit" tabindex="-1" data-pick="visit"><i class="ladder__bar"></i><span class="ladder__name">来店</span></button></li>
+                <li class="ladder__col" style="--h: 16%" data-stage="contract"><button type="button" class="ladder__hit" tabindex="-1" data-pick="contract"><i class="ladder__bar"></i><span class="ladder__name">本契約</span></button></li>
               </ol>
-              <ul class="funnel__legend" aria-hidden="true">
-                <li><i class="funnel__dot"></i>ゲート手前で離脱・通過 — 課金ゼロ</li>
-                <li><i class="funnel__yen">¥</i>ゲート通過＝成果 — 1件ごとに後払い</li>
-              </ul>
-
-              <div class="sim__lane sim__lane--upfront">
-                <p class="sim__lane-label">先行投資型</p>
-                <div class="sim__track">
-                  <span class="sim__pay">先払い</span>
-                  <span class="sim__risk">成果に関わらず費用が先行</span>
-                </div>
               </div>
-              <div class="sim__lane sim__lane--perf">
-                <p class="sim__lane-label">成果報酬型 <b>JASSNET</b></p>
-                <div class="sim__track">
-                  <span class="sim__free"><span>費用なし</span></span>
-                  <span class="sim__marker"><span class="sim__marker-label">¥ 後払い</span></span>
+
+              <div class="ladder__row ladder__row--upfront">
+                <p class="ladder__label">先行投資型</p>
+                <div class="ladder__track"><span class="ladder__cost">掲載・表示の段階から費用が先行</span></div>
+              </div>
+              <div class="ladder__row ladder__row--perf">
+                <p class="ladder__label">成果報酬型 <b>JASSNET</b></p>
+                <div class="ladder__track">
+                  <span class="ladder__free">¥0</span>
+                  <span class="ladder__pay">¥ 後払い</span>
                 </div>
               </div>
             </div>
 
             <p class="sim__readout" data-sim-readout aria-live="polite"></p>
-            <p class="sim__note">※ 仕組みを説明するための概念図です。粒子の数・比率は実績値ではなく、特定の成果・売上を保証するものではありません。</p>
+            <p class="sim__note">※ 仕組みを説明するための概念図です。棒の高さ・比率は実績値ではなく、特定の成果・売上を保証するものではありません。</p>
           </div>
         </div>
 
@@ -918,25 +853,6 @@
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
 
   <script src="js/main.js" defer></script>
-  <script src="js/fv-a.js" defer></script>
-  <script>
-    (function () {
-      var bar = document.querySelector('[data-fvx]');
-      var x = bar && bar.querySelector('[data-fvx-close]');
-      if (!bar) return;
-      x.addEventListener('click', function () {
-        document.documentElement.classList.add('fvx-off');
-        try { sessionStorage.setItem('jass-fvx-off', '1'); } catch (e) {}
-      });
-      var fv = document.querySelector('main > section');
-      var away = false;
-      function upd() {
-        var past = fv ? fv.getBoundingClientRect().bottom < 120 : window.scrollY > 600;
-        if (past !== away) { away = past; bar.classList.toggle('is-away', away); }
-      }
-      window.addEventListener('scroll', upd, { passive: true });
-      upd();
-    })();
-  </script>
+  <script type="module" src="js/hero-network.js"></script>
 </body>
 </html>

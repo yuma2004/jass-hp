@@ -441,295 +441,32 @@
   }
 
   /* ------------------------------------------------------------------
-     Performance model — conversion-gate drag funnel (Canvas 2D)
-     表示 → クリック → Web申込 → 来店 → 本契約. Fine particles flow through
-     the funnel; the vermilion gate sits on the chosen conversion point.
-     Only particles that pass the gate turn into a ¥ signal and land —
-     everything before it flows through or drops off at zero cost.
+     Performance model — conversion ladder
+     表示 → クリック → Web申込 → 来店 → 本契約. The chosen gate splits the
+     columns into ¥0 (before) / ¥ 後払い (gate) / 対象外 (after).
+     Radios are the source of truth; ladder columns are a pointer shortcut.
      ------------------------------------------------------------------ */
   const GATES = { web: 2, visit: 3, contract: 4 };
-  const GATE_KEYS = ['web', 'visit', 'contract'];
 
-  function initFunnel(onGate) {
-    const sim = $('[data-sim]');
-    const wrap = sim && $('[data-funnel-wrap]', sim);
-    const cv = wrap && $('[data-funnel]', wrap);
-    const stat = (window.__funnel = { ok: false, frames: 0, gate: 'web', paid: 0 });
-    if (!cv || !cv.getContext) return { set() {} };
-    const ctx = cv.getContext('2d');
-    if (!ctx) return { set() {} };
-
-    const INK = '20,20,22';
-    const SIG = '#fd6262';
-    const SIG_INK = '#c93434';
-    let W = 1, H = 1, DPR = 1, padL = 16, padR = 16;
-    let gateIdx = GATES[(sim.dataset.gate || 'web')] || 2;
-    let gateX = 0, gateTarget = 0, dragging = false;
-    let parts = [];
-    let raf = 0, inView = false, last = 0, spawnAcc = 0;
-    let seed = 7;
-    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-    const DROP = [0, 0.42, 0.46, 0.4, 0.38];   // drop-off probability before reaching each stage (concept only)
-
-    const colW = () => (W - padL - padR) / 5;
-    const stageX = (i) => padL + (i + 0.5) * colW();
-    const cy = () => H * 0.47;
-    const band = (x) => {
-      const u = clamp((x - padL) / (W - padL - padR), 0, 1);
-      return lerp(H * 0.34, H * 0.07, Math.pow(u, 0.8));
-    };
-    const landY = () => H - 18;
-
-    function layout() {
-      const r = cv.getBoundingClientRect();
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      W = Math.max(1, r.width);
-      H = Math.max(1, r.height);
-      cv.width = Math.round(W * DPR);
-      cv.height = Math.round(H * DPR);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      padL = 0; padR = 0;
-      gateTarget = stageX(gateIdx);
-      if (!gateX || reduced) gateX = gateTarget;
-    }
-
-    function spawn(x) {
-      let drop = 5;
-      for (let s = 1; s < 5; s++) { if (rnd() < DROP[s]) { drop = s; break; } }
-      parts.push({
-        x: x == null ? -4 : x,
-        lane: (rnd() * 2 - 1) * (0.25 + 0.75 * Math.sqrt(rnd())),
-        sp: 0.55 + rnd() * 0.6,
-        drop,
-        st: 0,          // 0 flow · 1 drop-off · 2 paid (¥)
-        y: 0, vy: 0, a: 1, age: 0,
-      });
-    }
-
-    function step(dt) {
-      const sp = W / 640;
-      const dropX = (s) => stageX(s) - colW() * 0.5;
-      for (let i = parts.length - 1; i >= 0; i--) {
-        const p = parts[i];
-        if (p.st === 0) {
-          p.x += p.sp * sp * dt * 60;
-          p.y = cy() + p.lane * band(p.x);
-          if (p.drop < 5 && p.x >= dropX(p.drop) && p.x < gateX) { p.st = 1; p.vy = 0.2 + rnd() * 0.4; }
-          else if (p.x >= gateX) { p.st = 2; p.vy = -0.8 - rnd() * 0.6; stat.paid++; }
-        } else if (p.st === 1) {
-          p.x += p.sp * sp * dt * 30;
-          p.vy += 0.06 * dt * 60;
-          p.y += p.vy * dt * 60;
-          p.a -= 0.025 * dt * 60;
-        } else {
-          p.x += (0.6 + p.sp * 0.4) * sp * dt * 60;
-          p.vy += 0.11 * dt * 60;
-          p.y += p.vy * dt * 60;
-          if (p.y >= landY()) { p.y = landY(); p.vy = 0; p.age += dt; }
-          if (p.age > 0.9) p.a -= 0.03 * dt * 60;
-        }
-        if (p.a <= 0 || p.x > W + 12) parts.splice(i, 1);
-      }
-    }
-
-    function drawStatic() {
-      // stage guides + funnel walls
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = `rgba(${INK},0.1)`;
-      ctx.beginPath();
-      for (let s = 1; s < 5; s++) { const x = padL + s * colW(); ctx.moveTo(x, 10); ctx.lineTo(x, H - 30); }
-      ctx.stroke();
-      ctx.strokeStyle = `rgba(${INK},0.28)`;
-      ctx.beginPath();
-      for (let x = 0; x <= W; x += 6) { const y = cy() - band(x) - 6; if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-      ctx.stroke();
-      ctx.beginPath();
-      for (let x = 0; x <= W; x += 6) { const y = cy() + band(x) + 6; if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-      ctx.stroke();
-      // landing line for paid signals
-      ctx.strokeStyle = `rgba(${INK},0.5)`;
-      ctx.beginPath();
-      ctx.moveTo(gateX, landY() + 7);
-      ctx.lineTo(W, landY() + 7);
-      ctx.stroke();
-      // zero-cost zone before the gate
-      ctx.fillStyle = `rgba(${INK},0.035)`;
-      ctx.fillRect(0, 0, gateX, H);
-    }
-
-    function drawGate() {
-      const top = cy() - band(gateX) - 22;
-      const bot = cy() + band(gateX) + 22;
-      ctx.fillStyle = SIG;
-      ctx.fillRect(gateX - 3, top, 6, bot - top);
-      ctx.strokeStyle = `rgb(${INK})`;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(gateX - 3.5, top - 0.5, 7, bot - top + 1);
-      // handle
-      ctx.fillStyle = `rgb(${INK})`;
-      ctx.fillRect(gateX - 9, top - 12, 18, 12);
-      ctx.fillStyle = SIG;
-      ctx.fillRect(gateX - 5, top - 8, 10, 4);
-      // label (≥12px)
-      ctx.font = '600 12px Inter, "Noto Sans JP", sans-serif';
-      ctx.textBaseline = 'bottom';
-      const label = '成果地点';
-      const tw = ctx.measureText(label).width;
-      let lx = gateX - tw / 2;
-      lx = clamp(lx, 4, W - tw - 4);
-      ctx.fillStyle = `rgb(${INK})`;
-      ctx.fillText(label, lx, top - 16);
-    }
-
-    function drawParts() {
-      for (const p of parts) {
-        if (p.st === 2) {
-          ctx.globalAlpha = clamp(p.a, 0, 1);
-          ctx.fillStyle = SIG_INK;
-          ctx.font = '700 13px Inter, "Noto Sans JP", sans-serif';
-          ctx.textBaseline = 'middle';
-          ctx.textAlign = 'center';
-          ctx.fillText('¥', p.x, p.y);
-        } else {
-          ctx.globalAlpha = clamp(p.a, 0, 1) * (p.st === 1 ? 0.35 : 0.62);
-          ctx.fillStyle = `rgb(${INK})`;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.globalAlpha = 1;
-      ctx.textAlign = 'left';
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      drawStatic();
-      drawParts();
-      drawGate();
-      stat.frames++;
-    }
-
-    // reduced motion: a clear static diagram, redrawn on change
-    function drawReduced() {
-      seed = 11;
-      parts = [];
-      for (let i = 0; i < 260; i++) {
-        spawn(rnd() * W);
-        const p = parts[parts.length - 1];
-        p.y = cy() + p.lane * band(p.x);
-        const dropX = p.drop < 5 ? stageX(p.drop) - colW() * 0.5 : Infinity;
-        if (p.x >= dropX && p.x < gateX) { parts.pop(); continue; }
-        if (p.x >= gateX) {
-          if (p.drop < 5 && dropX < gateX) { parts.pop(); continue; }
-          p.st = 2; p.y = landY() - (rnd() < 0.5 ? 0 : 16);
-        }
-      }
-      draw();
-    }
-
-    const run = () => !reduced && inView && !document.hidden;
-    function frame(now) {
-      raf = 0;
-      if (!run()) { last = 0; return; }
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
-      last = now;
-      if (!dragging) gateX = lerp(gateX, gateTarget, 1 - Math.pow(0.001, dt));
-      spawnAcc += dt * (W / 640) * 70;
-      while (spawnAcc > 1) { spawn(); spawnAcc -= 1; }
-      if (parts.length > 520) parts.splice(0, parts.length - 520);
-      step(dt);
-      draw();
-      raf = requestAnimationFrame(frame);
-    }
-    const kick = () => { if (reduced) { drawReduced(); return; } if (!raf && run()) raf = requestAnimationFrame(frame); };
-
-    function prewarm() {
-      // fill the funnel so the first visible frame is already alive
-      for (let i = 0; i < 360; i++) { spawnAcc += (1 / 60) * (W / 640) * 70; while (spawnAcc > 1) { spawn(); spawnAcc -= 1; } step(1 / 60); }
-    }
-
-    /* --- interaction: drag the gate, or click a stage --- */
-    const nearestGate = (x) => {
-      let best = 2, bd = Infinity;
-      for (let s = 2; s <= 4; s++) { const d = Math.abs(stageX(s) - x); if (d < bd) { bd = d; best = s; } }
-      return best;
-    };
-    const localX = (e) => e.clientX - cv.getBoundingClientRect().left;
-    let downX = 0, moved = false;
-    cv.addEventListener('pointerdown', (e) => {
-      const x = localX(e);
-      downX = x; moved = false;
-      if (Math.abs(x - gateX) < 28) {
-        dragging = true;
-        wrap.classList.add('is-dragging');
-        try { cv.setPointerCapture(e.pointerId); } catch (_) { /* noop */ }
-      }
-    });
-    cv.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const x = localX(e);
-      if (Math.abs(x - downX) > 3) moved = true;
-      gateX = clamp(x, stageX(2) - colW() * 0.35, stageX(4) + colW() * 0.35);
-      if (reduced) drawReduced();
-    });
-    const release = (e) => {
-      const x = localX(e);
-      if (dragging) {
-        dragging = false;
-        wrap.classList.remove('is-dragging');
-        onGate(GATE_KEYS[nearestGate(gateX) - 2], true);
-        return;
-      }
-      if (Math.abs(x - downX) < 6) onGate(GATE_KEYS[nearestGate(x) - 2], true);
-    };
-    cv.addEventListener('pointerup', release);
-    cv.addEventListener('pointercancel', () => { dragging = false; wrap.classList.remove('is-dragging'); });
-
-    let rT = 0;
-    const relayout = () => { layout(); if (reduced) drawReduced(); };
-    if ('ResizeObserver' in window) new ResizeObserver(() => { clearTimeout(rT); rT = setTimeout(relayout, 60); }).observe(cv);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((en) => { inView = en[0].isIntersecting; kick(); }, { rootMargin: '120px 0px' }).observe(cv);
-    } else { inView = true; }
-    document.addEventListener('visibilitychange', kick);
-    reduceMQ.addEventListener('change', () => { layout(); kick(); });
-
-    layout();
-    if (reduced) drawReduced(); else { prewarm(); draw(); }
-    stat.ok = true;
-    kick();
-
-    return {
-      set(key) {
-        gateIdx = GATES[key] || 2;
-        stat.gate = key;
-        gateTarget = stageX(gateIdx);
-        if (reduced) { gateX = gateTarget; drawReduced(); }
-      },
-    };
-  }
-
-  /* ------------------------------------------------------------------
-     Performance model — gate selector (radios ↔ funnel ↔ lanes)
-     ------------------------------------------------------------------ */
   function initSim() {
     const sim = $('[data-sim]');
     if (!sim) return;
     const out = $('[data-sim-readout]', sim);
+    const ladder = $('[data-ladder]', sim);
+    const cols = ladder ? $$('.ladder__col', ladder) : [];
     const radios = $$('input[name="gate"]', sim);
     const COPY = {
-      web: { label: 'Web申込', text: 'Webでの申し込み完了を成果として計上。費用は申し込み1件ごとの後払いです。' },
-      visit: { label: '来店', text: '店舗への来店を成果として計上。来店1件ごとの後払いで、実店舗への送客に連動します。' },
-      contract: { label: '本契約', text: '本契約の成立を成果として計上。費用は契約1件ごとの後払いです。' },
+      web: { label: 'Web申込', text: 'Webでの申し込み完了を成果として計上。表示・クリックは ¥0、費用は申し込み1件ごとの後払いです。' },
+      visit: { label: '来店', text: '店舗への来店を成果として計上。申し込みまでは ¥0、来店1件ごとの後払いで実店舗への送客に連動します。' },
+      contract: { label: '本契約', text: '本契約の成立を成果として計上。来店までは ¥0、費用は契約1件ごとの後払いです。' },
     };
-    let funnel = { set() {} };
     const render = (gate) => {
       const c = COPY[gate];
       if (!c) return;
+      const gi = GATES[gate];
       sim.dataset.gate = gate;
-      sim.style.setProperty('--pos', `${GATES[gate] * 20}%`);
-      funnel.set(gate);
+      if (ladder) ladder.style.setProperty('--gi', gi);
+      cols.forEach((col, i) => { col.dataset.s = i < gi ? 'pre' : i === gi ? 'gate' : 'post'; });
       if (out) {
         out.textContent = '';
         const b = document.createElement('b');
@@ -737,54 +474,16 @@
         out.append(b, document.createTextNode(` — ${c.text}`));
       }
     };
-    const choose = (gate, fromCanvas) => {
-      const r = radios.find((x) => x.value === gate);
-      if (r && !r.checked) { r.checked = true; }
-      render(gate);
-      if (fromCanvas && r && document.activeElement && document.activeElement.closest('[data-funnel-wrap]')) r.focus({ preventScroll: true });
-    };
-    funnel = initFunnel(choose);
-    if (out) {
-      out.setAttribute('aria-live', 'off');
-      const checked = radios.find((x) => x.checked);
-      render(checked ? checked.value : 'web');
-      requestAnimationFrame(() => out.setAttribute('aria-live', 'polite'));
-    }
+    if (ladder) ladder.addEventListener('click', (e) => {
+      const hit = e.target.closest('[data-pick]');
+      if (!hit) return;
+      const r = radios.find((x) => x.value === hit.dataset.pick);
+      if (r) r.checked = true;
+      render(hit.dataset.pick);
+    });
     radios.forEach((input) => input.addEventListener('change', () => { if (input.checked) render(input.value); }));
-  }
-
-  /* ------------------------------------------------------------------
-     Hero — conversion-point console (Web申込 / 来店 / 本契約)
-     Owns the selection: sets hero[data-gate] (drives the HTML poster),
-     updates the readout, and tells hero3d.js via a "jass:herogate" event.
-     3D plate clicks come back through the same radio inputs.
-     ------------------------------------------------------------------ */
-  function initHeroConsole() {
-    const hero = $('.hero');
-    const con = hero && $('[data-hero-console]', hero);
-    if (!con) return;
-    const radios = $$('input[name="hero-gate"]', con);
-    const out = $('[data-hero-readout]', con);
-    const COPY = {
-      web: { label: 'Web申込（STEP 02）', text: 'LPからの申込完了ごとに後払い。STEP 01 の掲載・閲覧・クリックは広告費 ¥0（通過のみ）。' },
-      visit: { label: '来店（STEP 03）', text: '予約後の来店確認ごとに後払い。STEP 01〜02 の掲載・申込までは広告費 ¥0（通過のみ）。' },
-      contract: { label: '本契約（STEP 04）', text: '本契約の成立ごとに後払い。STEP 01〜03 の掲載・申込・来店までは広告費 ¥0（通過のみ）。' },
-    };
-    const render = (gate) => {
-      const c = COPY[gate];
-      if (!c) return;
-      hero.dataset.gate = gate;
-      if (out) {
-        out.textContent = '';
-        const b = document.createElement('b');
-        b.textContent = `成果地点：${c.label}`;
-        out.append(b, document.createTextNode(c.text));
-      }
-      hero.dispatchEvent(new CustomEvent('jass:herogate', { detail: { gate } }));
-    };
-    radios.forEach((r) => r.addEventListener('change', () => { if (r.checked) render(r.value); }));
-    const checked = radios.find((r) => r.checked);
     if (out) out.setAttribute('aria-live', 'off');
+    const checked = radios.find((x) => x.checked);
     render(checked ? checked.value : 'web');
     if (out) requestAnimationFrame(() => out.setAttribute('aria-live', 'polite'));
   }
@@ -1070,7 +769,6 @@
   function boot() {
     initCells();
     initMenu();
-    initHeroConsole();
 
     initScrub();
     initRatioFallback();
