@@ -1,35 +1,29 @@
 # 株式会社JASS HP
 
-**株式会社JASS（JASS, inc.）** のコーポレートサイト案を番号ごとのディレクトリに分けて管理しています。
+**株式会社JASS（JASS, inc.）** のコーポレートサイト案を管理しています。
 
 ---
 
 ## ディレクトリ構成
 
-| ディレクトリ | コンセプト | 概要 |
-| --- | --- | --- |
-| [`1/`](1/) | **The Shifting Fulcrum / 成果の支点** | 暗面オブシディアン × 明帯チャート × 朱色シグナル。成果地点チューナー（Web申込・来店・本契約）が相談フォームまで連動する構成（[詳細](1/BRIEF.md)） |
-| [`2/`](2/) | **Signal Loom / シグナルを織る** | Three.jsとGLSLで描く29本の金属帯が、4事業に応じて変形。造形から事業の説明と相談先へ進める構成（[詳細](2/BRIEF.md)） |
-| [`3/`](3/) | **JASS Reimagined / 脱テンプレート・エディトリアル** | 全幅ワードマーク・写真モザイク・データポスター・斜めスライス事業展示のエディトリアル構成（[詳細](3/BRIEF.md)） |
-| [`4/`](4/) | **JASS Live Media Engine / 事業直結3D・WebGL** | ローカルThree.jsとカスタムGLSLで全6シーン（3Dメディアウォール・成果ゲート・日本列島アドネットワーク・4事業3Dポッド・伴走フロー・東京⇄大阪アーク）を描画（[詳細](4/BRIEF.md)） |
-| [`5/`](5/) | **JASS Bifurcation & Craft / 分岐と倍増のフラット3D** | ASP事業「JASSNET」を主軸に、フラット3トーン幾何学3D（分岐ゲート・ズームスルー / アウトライン充填台帳 / 白反転ベントー / JASSNETアイソメ橋梁 / 3Dルーバー）で構築（[詳細](5/BRIEF.md) / [デザイン仕様](5/DESIGN.md)） |
-| [`9/`](9/) | **JASS Concrete Performance Agency v6 / 3D成果フロー×事業UIモック×粒子ファネル** | 抽象表現を卒業し、Three.js r187で「MEDIA & SNS → LP & Web申込 → 来店 → 本契約」の4ステップ立体カードが成果地点切替で浮上・朱色ロックオンする3D FV、Services 4事業の具体UIモック、Manifesto運用見直し図、実送信エンドポイント対応フォームを備えた決定版（[詳細](9/BRIEF.md) / [デザイン仕様](9/DESIGN.md)） |
-
----
-
-## 共通資料
-
-- **[docs/jass-brand-and-facts.md](docs/jass-brand-and-facts.md)** — 会社概要、公式URL、4事業（JASSNET / JASS Palette / JASS Digital Marketing / 卸売・EC・コンサル）、公式掲載の市場データ、実測ブランドカラー（`#141416` / `#fd6262`）、未公開・捏造注意項目
+| パス | 内容 |
+| --- | --- |
+| [`9/index.html`](9/index.html) | **現行ベース（v6: Concrete Performance Agency）** — 3D成果フローFV（MEDIA & SNS → Web申込 → 来店 → 本契約）× Services 4事業の具体UIモック × Manifesto運用見直し図 × Canvas 2D粒子ファネル（[詳細](9/BRIEF.md) / [デザイン仕様](9/DESIGN.md)） |
+| [`9/fv-a.html`](9/fv-a.html) | **FV案A（Kinetic Editorial Campaign Stage）** — 漆黒 × 超大型見出し × 比率の異なる立体クリエイティブ・メディア枠＋4領域切替 |
+| [`9/fv-b.html`](9/fv-b.html) | **FV案B（Spatial Ad-Network 3D）** — 漆黒 × Three.js 発光アドネットワーク3D球体＆朱色アーク＋3モード変形 |
+| [`9/fv-c.html`](9/fv-c.html) | **FV案C（Light Prism Billboard 3D）** — 白地 × 巨大明朝見出し × Three.js 3D回転ルーバー・ビルボード |
+| [`docs/jass-brand-and-facts.md`](docs/jass-brand-and-facts.md) | 会社概要、公式URL、4事業、公式掲載の市場データ、実測ブランドカラー（`#141416` / `#fd6262`）、捏造禁止事項 |
 
 ---
 
 ## ローカル確認
 
-任意の案を確認する場合は、該当ディレクトリまたはルートをローカルサーバーで配信します（例：`1/` を開く場合）：
+Three.js（ES Modules）を使用しているため、ローカルサーバー経由で開いてください：
 
 ```bash
 python -m http.server 4173 --bind 127.0.0.1
-# → http://127.0.0.1:4173/1/ （または /2/ /3/ /4/ /5/）
+# → http://127.0.0.1:4173/9/          （現行v6）
+# → http://127.0.0.1:4173/9/fv-a.html （FV案A）
+# → http://127.0.0.1:4173/9/fv-b.html （FV案B）
+# → http://127.0.0.1:4173/9/fv-c.html （FV案C）
 ```
-
-新しい案を追加する場合は `6/`、`7/` のように番号ディレクトリを直下に作成します。
