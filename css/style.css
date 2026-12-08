@@ -760,26 +760,24 @@ html.fvx-off { --fvx-h: 0px; }
 .statement .ch { opacity: 0.16; transition: opacity 0.35s linear; }
 .statement .ch.is-lit { opacity: 1; }
 
-/* Mission closes the chapter: one rule, label + statement on the same baseline axis as the head */
+/* Mission closes the chapter: label stacked over one large statement, full measure */
 .manifesto__mission {
   margin: var(--s-lg) var(--m) 0;
   padding: 20px 0 0;
   border-top: var(--rule);
-  row-gap: 16px;
+  row-gap: 20px;
 }
-.manifesto__mission-label { color: var(--ink-2); }
+.manifesto__mission-label { grid-column: 1 / -1; color: var(--ink-2); }
 .manifesto__mission-text {
-  font-size: clamp(var(--t-20), 2.2vw, var(--t-28));
+  grid-column: 1 / -1;
+  font-size: clamp(var(--t-20), 3vw, var(--t-40));
   font-weight: 500;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
   font-feature-settings: "palt" 1;
   word-break: auto-phrase;
 }
-@media (min-width: 768px) {
-  .manifesto__mission-label { grid-column: 1 / 4; padding-top: 0.6em; }
-  .manifesto__mission-text { grid-column: 4 / 13; max-width: 30em; }
-}
+@media (min-width: 960px) { .manifesto__mission-text { grid-column: 1 / 11; } }
 
 /* ==========================================================================
    Generic section head
