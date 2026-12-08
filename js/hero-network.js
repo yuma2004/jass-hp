@@ -30,7 +30,7 @@ function init() {
 
   const MODES = {
     network: { k: 'DISTRIBUTION', t: '多数のメディアと、数千〜数万フォロワーを持つアフィリエイターを通じて、広告を「広く」「深く」届けます。', mix: 0.06, conv: 0, cam: 9.2, every: 0.16 },
-    social: { k: 'SOCIAL DIFFUSION', t: '購入・契約時にSNS口コミが影響する割合は55%。インフルエンサーや生活者の「第三者の声」が拡散の起点になります。', mix: 0.3, conv: 0, cam: 9.0, every: 0.9 },
+    social: { k: 'SOCIAL DIFFUSION', t: 'インフルエンサーや生活者の「第三者の声」が拡散の起点になり、購入・契約の判断を後押しします。', mix: 0.3, conv: 0, cam: 9.0, every: 0.9 },
     converge: { k: 'CONVERSION POINT', t: 'Web申込・来店・本契約——どこを成果にするかを1社ずつ設計し、成果が出た分だけJASSNETで後払い。', mix: 0.12, conv: 1, cam: 8.7, every: 0.12 },
   };
 
