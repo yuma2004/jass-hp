@@ -754,6 +754,42 @@
   }
 
   /* ------------------------------------------------------------------
+     Hero — conversion-point console (Web申込 / 来店 / 本契約)
+     Owns the selection: sets hero[data-gate] (drives the HTML poster),
+     updates the readout, and tells hero3d.js via a "jass:herogate" event.
+     3D plate clicks come back through the same radio inputs.
+     ------------------------------------------------------------------ */
+  function initHeroConsole() {
+    const hero = $('.hero');
+    const con = hero && $('[data-hero-console]', hero);
+    if (!con) return;
+    const radios = $$('input[name="hero-gate"]', con);
+    const out = $('[data-hero-readout]', con);
+    const COPY = {
+      web: { label: 'Web申込（STEP 02）', text: 'LPからの申込完了ごとに後払い。STEP 01 の掲載・閲覧・クリックは広告費 ¥0（通過のみ）。' },
+      visit: { label: '来店（STEP 03）', text: '予約後の来店確認ごとに後払い。STEP 01〜02 の掲載・申込までは広告費 ¥0（通過のみ）。' },
+      contract: { label: '本契約（STEP 04）', text: '本契約の成立ごとに後払い。STEP 01〜03 の掲載・申込・来店までは広告費 ¥0（通過のみ）。' },
+    };
+    const render = (gate) => {
+      const c = COPY[gate];
+      if (!c) return;
+      hero.dataset.gate = gate;
+      if (out) {
+        out.textContent = '';
+        const b = document.createElement('b');
+        b.textContent = `成果地点：${c.label}`;
+        out.append(b, document.createTextNode(c.text));
+      }
+      hero.dispatchEvent(new CustomEvent('jass:herogate', { detail: { gate } }));
+    };
+    radios.forEach((r) => r.addEventListener('change', () => { if (r.checked) render(r.value); }));
+    const checked = radios.find((r) => r.checked);
+    if (out) out.setAttribute('aria-live', 'off');
+    render(checked ? checked.value : 'web');
+    if (out) requestAnimationFrame(() => out.setAttribute('aria-live', 'polite'));
+  }
+
+  /* ------------------------------------------------------------------
      Market — 55 / 100 cells
      ------------------------------------------------------------------ */
   function initCells() {
@@ -852,15 +888,24 @@
     });
     form.addEventListener('change', updatePreview);
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const invalid = validate();
-      if (invalid) {
-        setStatus('error', '入力内容をご確認ください。未入力または形式に誤りのある項目があります。');
-        invalid.focus();
-        return;
-      }
-      const d = read();
+    /* Delivery mode
+       · data-endpoint="" (default, static preview): no backend exists, so the
+         primary button opens a mailer draft — never a fake "sent" message.
+       · data-endpoint="https://…": real in-site submission via fetch POST.
+         "送信が完了しました" is shown only after an HTTP 2xx response. */
+    const endpoint = String(form.dataset.endpoint || '').trim();
+    const submitBtn = $('[data-action="submit"]', form);
+    const submitLabel = $('[data-submit-label]', form);
+    const submitIcon = $('[data-submit-icon]', form);
+    const how = $('[data-form-how]', form);
+    if (endpoint) {
+      if (submitLabel) submitLabel.textContent = 'この内容で送信する';
+      if (submitIcon) submitIcon.textContent = '→';
+      if (submitBtn) submitBtn.dataset.cursor = 'SEND';
+      if (how) how.textContent = '送信ボタンを押すと、入力内容が株式会社JASSへ送信されます。送信完了の表示が出るまで、画面を閉じずにお待ちください。うまく送信できない場合は、文面のコピーやお電話もご利用いただけます。';
+    }
+
+    const openMailer = (d) => {
       const url = `mailto:${TO}?subject=${encodeURIComponent(subjectOf(d))}&body=${encodeURIComponent(bodyOf(d))}`;
       const tooLong = url.length > 1900;
       window.location.href = url;
@@ -868,6 +913,62 @@
         '<strong>メールソフトでの下書き作成を開始しました。この時点では、まだ送信されていません。</strong><br>' +
         'メールソフトの画面で内容をご確認のうえ、送信してください。' +
         (tooLong ? '<br>※ ご相談内容が長いため、一部のメールソフトでは本文が途中で切れる場合があります。「問い合わせ内容をコピー」もご利用ください。' : ''));
+    };
+
+    let sending = false;
+    const postToEndpoint = async (d) => {
+      sending = true;
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true'); }
+      setStatus('info', '<strong>送信しています…</strong> 画面を閉じずにお待ちください。');
+      const ctrl = 'AbortController' in window ? new AbortController() : null;
+      const timer = ctrl ? window.setTimeout(() => ctrl.abort(), 15000) : 0;
+      let ok = false;
+      let code = 0;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            topic: d.topic, about: d.about, company: d.company, name: d.name,
+            email: d.email, tel: d.tel, message: d.message, consent: d.consent,
+            subject: subjectOf(d), page: window.location.href,
+          }),
+          signal: ctrl ? ctrl.signal : undefined,
+        });
+        code = res.status;
+        ok = res.status >= 200 && res.status < 300;
+      } catch (_) {
+        ok = false;
+      } finally {
+        window.clearTimeout(timer);
+        sending = false;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); }
+      }
+      if (ok) {
+        setStatus('success',
+          '<strong>送信が完了しました。お問い合わせありがとうございます。</strong><br>' +
+          '内容を確認のうえ、担当者よりご連絡いたします。');
+        form.reset();
+        updatePreview();
+      } else {
+        setStatus('error',
+          `<strong>送信できませんでした${code ? `（エラー ${code}）` : ''}。</strong>内容はまだ届いていません。<br>` +
+          'お手数ですが、もう一度お試しいただくか、「問い合わせ内容をコピー」して contact@jass-inc.com 宛にお送りいただくか、お電話（050-1721-5801）でご連絡ください。');
+      }
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (sending) return;
+      const invalid = validate();
+      if (invalid) {
+        setStatus('error', '入力内容をご確認ください。未入力または形式に誤りのある項目があります。');
+        invalid.focus();
+        return;
+      }
+      const d = read();
+      if (endpoint) postToEndpoint(d);
+      else openMailer(d);
     });
 
     const copyText = async (text) => {
@@ -969,6 +1070,7 @@
   function boot() {
     initCells();
     initMenu();
+    initHeroConsole();
 
     initScrub();
     initRatioFallback();

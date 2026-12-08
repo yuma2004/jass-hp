@@ -1,6 +1,6 @@
 ---
 name: JASS Swiss Kinetic Editorial (Locomotive-Inspired)
-version: 3.0
+version: 6.0
 reference_url: https://locomotive.ca/en
 colors:
   background: '#fafafc'
@@ -276,3 +276,67 @@ Everything outside the hero (header, 0.9s intro, copy, type, Services hscroll, M
 
 ### 8.1 Verification (headless Chrome 158, GPU, 1440 / 768 / 390 × normal + reduced motion)
 Console errors 0 · warnings 0 · horizontal overflow 0px · 60fps · pointer sweep moves bodies 0.40–0.95 avg (max 1.0–3.3) vs 0.07–0.09 drift without input · click pulse 1.2–1.5 avg displacement · loop stops off-screen (0 frames) and resumes on return · real-pixel contrast (copy hidden, 98th-percentile bg pixel) 0 AA failures · worst case with a pure-white backdrop behind every glyph still AA (min 5.81:1 body copy, 3.73:1 H1 large text, ≥11.5:1 header) · LCP = H1 (`.hero__line`, ~1.0s) before Three.js is requested (~1.55s, after `load`) · no-WebGL2 → poster only, 0 errors · Services pinned hscroll (≥1024) and Model funnel radios unchanged. Previews: `preview/hero-1440.png`, `preview/hero-390.png`.
+
+## 9. v6 "Concrete Performance Agency" Layer (current — supersedes the hero, Services visuals, Manifesto visual, Company visual and form behaviour above)
+
+Direction: less abstract, more like an ad agency. Each visual now shows the actual product, flow or operation. No photography is left on the page (the unused images in `assets/` stay in place). Type, colour, grid, header, Services slider/tabs, the Model funnel and the facts are unchanged.
+
+- **Hero: 3D conversion-flow stage** (`js/hero3d.js`, Three.js r187 local via importmap)
+  - Four `CanvasTexture` plates, 1024×1320, drawn with `MeshBasicMaterial` (`toneMapped:false`):
+    - STEP 01 MEDIA & SNS
+    - STEP 02 LP & WEB申込
+    - STEP 03 VISIT / 来店
+    - STEP 04 CONTRACT / 本契約
+  - Each plate is a small UI drawing: post card, LP form, booking calendar, contract check.
+  - The selected conversion point gets:
+    - lift in Z, then turns to face front at ×1.08
+    - a `#fd6262` lock-on frame and converging corner brackets
+    - the label 「ここが成果地点（1件ごとに後払い）」
+    - an impact ring
+  - Earlier steps carry a calm dark badge 「広告費 ¥0（通過のみ）」. Later steps recede.
+  - A vermilion light path (`TubeGeometry` + `setDrawRange`) is drawn from STEP 01 and lands on the selected step, with traffic pulses.
+  - The stage is fitted to `[data-hero-zone]` (iterative projected-bounds fit + `setViewOffset`).
+  - Layout: PC has the stage on the right, the copy at lower left, and the console at lower right. SP stacks stage → console → copy.
+- **Hero console** (`.hero__console`): Conversion Point 成果地点を選ぶ
+  - Radios `name="hero-gate"`: Web申込 / 来店 / 本契約.
+  - The `aria-live` readout states the selected point and that earlier steps cost ¥0.
+  - Clicking or tapping a plate (≤10px movement, not on UI) selects through the same radios.
+  - Wiring: `main.js` sets `.hero[data-gate]` and dispatches `jass:herogate`, which `hero3d.js` listens for.
+- **Hero poster** (replaces the studio-architecture photo): an HTML/CSS version of the same four-plate flow (`.pflow`, `.pcard`).
+  - Driven by `.hero[data-gate]` (gate frame, pass badges, `--run` path length).
+  - Cross-fades to the 3D on the first frame (`.is-gl-live`).
+  - Stays as-is with no WebGL2. With reduced motion, one still frame is rendered.
+- **Hero lifecycle** (kept from earlier versions):
+  - Visibility flags (`content-visibility`, IntersectionObserver, `visibilitychange`); the loop stops off-screen.
+  - `RoomEnvironment` is disposed after PMREM.
+  - Context lost/restore handling.
+  - DPR cap 1.75 / 1.5 with adaptive scaling.
+- **Services UI mocks** (replace the four photos): live HTML/CSS inside the 4:3 frame with the 2px border (`role="img"` + `aria-label`, app bar tagged 「UIイメージ」).
+  - JASSNET ASP console: advertiser → JASSNET → affiliate flow, conversion-point chips, 01–04 steps, results table. 「200万サイト／500万人」 is explicitly labelled as ASP-market figures.
+  - Palette SNS view: #PR post, post → follower → review wave, tracking.
+  - Digital LP: tracking-tag strip, booking calendar and slots, HOT PEPPER BEAUTY sync (prevents double booking).
+  - Commerce: EC product list (femcare) + advisory areas A/B/C.
+  - Fitting: `.panel__frame { container-type: size }` with `cqi`/`cqh`. Compact (`max-width:459px`) hides `.mock__x`. Short (`max-height:469px`) hides `.mock__tall`. The ASP step strip needs ≥580px height. Text is never below 12px.
+  - On mobile the mock comes before the body text (`grid-template-areas: "fig" "body"`).
+- **Manifesto diagram** (`figure.phase`, replaces the growth photo): Phase 1 (Web申込 as the conversion point) → 実データを見て見直し → Phase 2 (来店/本契約, unit price re-set on a slider track).
+  - Captioned as an illustration: conversion points and unit prices are designed per company.
+  - At ≥1200px the diagram takes cols 1–8 and the statement cols 8–13.
+- **Company locations** (`.hq`, replaces the architecture photo and its caption): 株式会社JASS wordmark + *Your Sales Growth Partner.*
+  - Locations (02): 01 Tokyo HQ 恵比寿 / 02 Osaka 江之子島, shown as coordinate-style rows linked TYO ··· OSA.
+- **Contact form**:
+  - `data-endpoint=""` is empty by default, so the form stays honest: a mailer draft (labelled as not yet sent), one-click copy, and a phone link (050-1721-5801).
+  - When an endpoint is set: `fetch` POST with JSON and a 15s timeout, with the button disabled while sending.
+    - HTTP 2xx: 「送信が完了しました」, then `form.reset()`.
+    - Anything else: an error with the status code plus the copy/phone fallbacks.
+  - A completion message is never shown without a 2xx response.
+
+### 9.1 Verification (headless Chrome, GPU/D3D11, 1440 / 768 / 390 × normal + reduced motion)
+- **All six runs:**
+  - Console errors 0, horizontal overflow 0, minimum font 12px, AA contrast failures 0, service mocks clipped 0 (in the pinned hscroll state as well).
+  - Hero:
+    - Switching to 来店 lifts STEP 03 to the highest Z (lockT and pathT reach 1, readout updated).
+    - A direct 3D click on STEP 04 selects 本契約.
+    - Reduced motion runs in `still` mode.
+- **Form:** endpoint 200 shows completion, 500 shows an error and no completion, an empty endpoint gives the mailer draft notice.
+- **No WebGL2:** the poster follows the gate.
+- **Previews:** `preview/hero-1440.png`, `hero-visit-1440.png`, `hero-390.png`, `manifesto-1440.png`, `services-panel-1440.png`, `services-390.png`, `company-1440.png`.

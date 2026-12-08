@@ -10,7 +10,6 @@
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" type="image/webp" href="assets/studio-architecture.webp" imagesrcset="assets/studio-architecture-960.webp 960w, assets/studio-architecture.webp 1376w" imagesizes="(max-aspect-ratio: 16/9) 200vh, 100vw" fetchpriority="high">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <!-- Hero 3D: local Three.js r187 ES modules (no CDN). hero3d.js imports them only after load + idle. -->
@@ -126,32 +125,79 @@
   <main id="main" tabindex="-1">
 
     <!-- ============================================================
-         01 — Hero: Spatial Editorial Media Showcase (Three.js r187)
+         01 — Hero: Interactive 3D Conversion Flow Stage (Three.js r187)
+              MEDIA & SNS → LP & WEB申込 → VISIT / 来店 → CONTRACT / 本契約
          ============================================================ -->
-    <section class="hero" data-theme="dark" aria-labelledby="hero-title">
+    <section class="hero" data-theme="dark" data-gate="web" aria-labelledby="hero-title">
       <div class="hero__stage" aria-hidden="true">
-        <picture>
-          <source type="image/webp" srcset="assets/studio-architecture-960.webp 960w, assets/studio-architecture.webp 1376w" sizes="(max-aspect-ratio: 16/9) 200vh, 100vw">
-          <img class="hero__poster" src="assets/studio-architecture.jpg" alt="" width="1376" height="768" fetchpriority="high" decoding="async">
-        </picture>
         <canvas class="hero__gl" data-hero-gl></canvas>
         <div class="hero__shade"></div>
       </div>
 
-      <div class="hero__body grid">
-        <p class="hero__sig" lang="en">Your Sales Growth Partner.</p>
-        <h1 class="hero__title" id="hero-title"><span class="hero__line">広告費は、</span><span class="hero__line">成果が出てから払う。</span></h1>
-        <p class="hero__sub">成果報酬型ASP「JASSNET」を軸に、Web申込や来店などの成果地点を1社ずつ設計。かけた広告費の<em>約2倍</em>の売上リターンを目標に伴走します。</p>
-        <div class="hero__ctas">
-          <a class="hero__cta" href="#contact" data-topic="advertiser" data-cursor="WRITE"><span>成果地点を相談する</span><span class="hero__cta-icon" aria-hidden="true">→</span></a>
-          <a class="hero__more" href="#services"><span>4つの事業を見る</span><span aria-hidden="true">↓</span></a>
+      <div class="hero__layout grid">
+        <!-- 3D zone: Three.js fits the conversion-flow stage into this box.
+             Until the first WebGL frame (or forever without WebGL / JS), the
+             HTML poster below shows the very same flow and state. -->
+        <div class="hero__zone" data-hero-zone aria-hidden="true">
+          <div class="hero__poster">
+            <span class="pflow__rail"><span class="pflow__run"></span></span>
+            <div class="pcard" data-step="1">
+              <p class="pcard__n num">STEP 01</p>
+              <p class="pcard__t">MEDIA<span class="pcard__x"> &amp; SNS</span></p>
+              <div class="pcard__ui pcard__ui--media"><i></i><i></i><i></i><i></i></div>
+              <p class="pcard__tag"><span class="pcard__pass">広告費 ¥0</span><span class="pcard__gate">成果地点</span></p>
+            </div>
+            <div class="pcard" data-step="2">
+              <p class="pcard__n num">STEP 02</p>
+              <p class="pcard__t"><span class="pcard__x">LP &amp; </span>WEB申込</p>
+              <div class="pcard__ui pcard__ui--lp"><i></i><i></i><i></i><i></i></div>
+              <p class="pcard__tag"><span class="pcard__pass">広告費 ¥0</span><span class="pcard__gate">成果地点</span></p>
+            </div>
+            <div class="pcard" data-step="3">
+              <p class="pcard__n num">STEP 03</p>
+              <p class="pcard__t"><span class="pcard__x">VISIT / </span>来店</p>
+              <div class="pcard__ui pcard__ui--visit"><i></i><i></i><i></i><i></i></div>
+              <p class="pcard__tag"><span class="pcard__pass">広告費 ¥0</span><span class="pcard__gate">成果地点</span></p>
+            </div>
+            <div class="pcard" data-step="4">
+              <p class="pcard__n num">STEP 04</p>
+              <p class="pcard__t"><span class="pcard__x">CONTRACT / </span>本契約</p>
+              <div class="pcard__ui pcard__ui--contract"><i></i><i></i><i></i><i></i></div>
+              <p class="pcard__tag"><span class="pcard__pass">広告費 ¥0</span><span class="pcard__gate">成果地点</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__copy">
+          <p class="hero__sig" lang="en">Your Sales Growth Partner.</p>
+          <h1 class="hero__title" id="hero-title"><span class="hero__line">広告費は、</span><span class="hero__line">成果が出てから払う。</span></h1>
+          <p class="hero__sub">メディア・SNSで広告を届け、Web申込・来店・本契約のうち「どこを成果にするか」を1社ずつ設計。成果報酬型ASP「JASSNET」で、かけた広告費の<em>約2倍</em>の売上リターンを目標に伴走します。</p>
+          <div class="hero__ctas">
+            <a class="hero__cta" href="#contact" data-topic="advertiser" data-cursor="WRITE"><span>成果地点を相談する</span><span class="hero__cta-icon" aria-hidden="true">→</span></a>
+            <a class="hero__more" href="#services"><span>4つの事業を見る</span><span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="hero__console" data-hero-console role="group" aria-labelledby="hero-console-title">
+          <div class="hero__console-head">
+            <p class="hero__console-title" id="hero-console-title"><span class="hero__console-k" lang="en">Conversion Point</span>成果地点を選ぶ</p>
+            <p class="hero__console-hint">上のカードを直接選んでも切り替わります</p>
+          </div>
+          <fieldset class="hero__gates">
+            <legend class="sr-only">広告費が発生する成果地点を選ぶ</legend>
+            <label class="hero__gate"><input type="radio" name="hero-gate" value="web" checked><span><small class="num">STEP 02</small>Web申込</span></label>
+            <label class="hero__gate"><input type="radio" name="hero-gate" value="visit"><span><small class="num">STEP 03</small>来店</span></label>
+            <label class="hero__gate"><input type="radio" name="hero-gate" value="contract"><span><small class="num">STEP 04</small>本契約</span></label>
+          </fieldset>
+          <p class="hero__readout" data-hero-readout aria-live="polite"><b>成果地点：Web申込（STEP 02）</b>LPからの申込完了ごとに後払い。STEP 01 の掲載・閲覧・クリックは広告費 ¥0（通過のみ）。</p>
+          <p class="hero__console-note">※ 成果報酬の仕組みを示すイメージです。費用条件は個別にご案内します。</p>
         </div>
       </div>
 
       <div class="hero__foot grid">
         <p class="meta">EST. 2024</p>
         <p class="meta">Tokyo · Osaka</p>
-        <p class="hero__focus meta" data-hero-focus aria-hidden="true"><span class="hero__focus-dot"></span><span class="num" data-hero-focus-idx>01</span><span data-hero-focus-name>Brand Campaign</span></p>
+        <p class="hero__focus meta" data-hero-focus aria-hidden="true"><span class="hero__focus-dot"></span><span class="num" data-hero-focus-idx>STEP 01</span><span data-hero-focus-name>MEDIA &amp; SNS</span></p>
         <a class="hero__scroll meta" href="#manifesto">Scroll <span aria-hidden="true">↓</span></a>
       </div>
     </section>
@@ -193,14 +239,43 @@
       </div>
 
       <div class="manifesto__statement grid">
-        <figure class="manifesto__visual" data-reveal>
-          <div class="editorial-frame">
-            <picture>
-              <source type="image/webp" srcset="assets/media-growth-720.webp 720w, assets/media-growth.webp 1200w" sizes="(min-width: 960px) 42vw, 100vw">
-              <img src="assets/media-growth.jpg" alt="黒と白の石材が階段状に上昇し、朱色の光が一筋に貫く建築彫刻" width="1200" height="896" loading="lazy" decoding="async">
-            </picture>
+        <figure class="phase manifesto__visual" data-reveal aria-labelledby="phase-title">
+          <div class="phase__frame">
+            <div class="phase__head">
+              <p class="phase__fig meta num">Fig. 01</p>
+              <p class="phase__title" id="phase-title">成果地点の見直し — 運用のイメージ</p>
+            </div>
+            <div class="phase__body">
+              <div class="phase__col">
+                <p class="phase__k"><span class="phase__no num">Phase 1</span>まず立ち上げる</p>
+                <p class="phase__t">「Web申込」を成果地点に設定</p>
+                <ol class="phase__flow" aria-label="Phase 1：Web申込が成果地点">
+                  <li><span>MEDIA</span><small>¥0</small></li>
+                  <li class="is-gate"><span>Web申込</span><small>成果</small></li>
+                  <li class="is-off"><span>来店</span><small>—</small></li>
+                  <li class="is-off"><span>本契約</span><small>—</small></li>
+                </ol>
+                <p class="phase__d">申込1件ごとの後払いで小さく始め、実データを集める。申込は増えたが来店が少ない場合は、来店確認を成果にする案を一緒に検討。</p>
+              </div>
+              <p class="phase__turn"><span class="phase__turn-ico" aria-hidden="true">→</span><span>実データを見て見直し</span></p>
+              <div class="phase__col phase__col--next">
+                <p class="phase__k"><span class="phase__no num">Phase 2</span>組み替える</p>
+                <p class="phase__t">「来店」「本契約」へ成果地点・単価を調整</p>
+                <ol class="phase__flow" aria-label="Phase 2：来店、または本契約が成果地点">
+                  <li><span>MEDIA</span><small>¥0</small></li>
+                  <li><span>Web申込</span><small>¥0</small></li>
+                  <li class="is-gate"><span>来店</span><small>成果</small></li>
+                  <li class="is-gate is-alt"><span>本契約</span><small>候補</small></li>
+                </ol>
+                <div class="phase__price" aria-label="成果単価も、成果地点に合わせて見直す">
+                  <span class="phase__price-k">成果単価</span>
+                  <span class="phase__price-track" aria-hidden="true"><i class="is-was"></i><i class="is-now"></i></span>
+                  <span class="phase__price-v">再設定</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <figcaption class="editorial-cap meta" aria-hidden="true"><span>Fig. 00</span><span>Growth Architecture</span></figcaption>
+          <figcaption class="phase__cap">※ 運用の考え方を示すイメージです。成果地点・成果単価は企業ごとに個別に設計します。</figcaption>
         </figure>
         <p class="statement" data-scrub>成果地点も、広告費も、最初に決めきらなくていい。走りながら、1社ごとに組み替えていく。</p>
       </div>
@@ -259,16 +334,37 @@
                       <div><dt>メディア</dt><dd>アフィリエイト環境の提供・収益化</dd></div>
                     </dl>
                     <div class="panel__actions">
-                      <a class="arrow-link" href="https://asp.jass-inc.com/" target="_blank" rel="noopener" data-cursor="↗"><span>JASSNET ログイン</span><span class="arrow-link__icon" aria-hidden="true">↗</span><span class="sr-only">（新しいタブで開きます）</span></a>
                       <a class="arrow-link" href="#contact" data-topic="advertiser" data-about="JASSNET" data-cursor="WRITE"><span>広告出稿を相談する</span><span class="arrow-link__icon" aria-hidden="true">→</span></a>
+                      <a class="arrow-link" href="https://asp.jass-inc.com/" target="_blank" rel="noopener" data-cursor="↗"><span>JASSNET ログイン</span><span class="arrow-link__icon" aria-hidden="true">↗</span><span class="sr-only">（新しいタブで開きます）</span></a>
                     </div>
                   </div>
                   <div class="panel__fig">
-                    <div class="panel__frame">
-                      <picture>
-                        <source type="image/webp" srcset="assets/service-jassnet-720.webp 720w, assets/service-jassnet.webp 1448w" sizes="(min-width: 1024px) 40vw, 90vw">
-                        <img class="panel__img" src="assets/service-jassnet.png" alt="分岐点を朱色の一線が貫く、白と黒の二股の構造体" width="1448" height="1086" decoding="async">
-                      </picture>
+                    <div class="panel__frame" role="img" aria-label="JASSNET 管理画面のイメージ：広告主・JASSNET・メディア／アフィリエイターをつなぎ、成果地点の設定から成果承認・後払い確定までを管理">
+                      <div class="mock mock--asp">
+                        <span class="mock__bg panel__img"></span>
+                        <div class="mock__bar"><span class="mock__app">JASSNET <b>ASP Console</b></span><span class="mock__note">UIイメージ</span></div>
+                        <div class="asp-flow">
+                          <div class="asp-node"><span class="asp-node__k">広告主</span><span class="asp-node__d">成果地点・単価を設定</span></div>
+                          <span class="asp-link"><span>成果報酬</span></span>
+                          <div class="asp-node asp-node--hub"><span class="asp-node__k">JASSNET</span><span class="asp-node__d">計測・承認</span></div>
+                          <span class="asp-link"><span>掲載</span></span>
+                          <div class="asp-node"><span class="asp-node__k">メディア<span class="mock__x">／アフィリエイター</span></span><span class="asp-node__d">市場：200万サイト／500万人</span></div>
+                        </div>
+                        <div class="asp-gate"><span class="mock__label">成果地点</span><span class="mchip is-on">Web申込</span><span class="mchip">来店</span><span class="mchip">本契約</span></div>
+                        <ol class="asp-steps mock__tall">
+                          <li><span class="num">01</span>広告掲載</li>
+                          <li><span class="num">02</span>成果発生</li>
+                          <li><span class="num">03</span>成果承認</li>
+                          <li class="is-pay"><span class="num">04</span>後払い</li>
+                        </ol>
+                        <div class="asp-table">
+                          <div class="asp-row asp-row--h"><span>ステータス</span><span>成果地点</span><span>状態</span></div>
+                          <div class="asp-row"><span>成果発生</span><span>Web申込</span><span class="mstate">承認待ち</span></div>
+                          <div class="asp-row"><span>成果承認</span><span>Web申込</span><span class="mstate mstate--ok">承認済</span></div>
+                          <div class="asp-row asp-row--pay"><span>後払い確定</span><span>承認分のみ</span><span class="mstate mstate--pay">¥ 確定</span></div>
+                        </div>
+                        <p class="mock__foot">※ 200万サイト／500万人は、ASP市場全体の登録サイト数・アフィリエイター数（公開データ）</p>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -290,11 +386,33 @@
                     </div>
                   </div>
                   <div class="panel__fig">
-                    <div class="panel__frame">
-                      <picture>
-                        <source type="image/webp" srcset="assets/service-palette-720.webp 720w, assets/service-palette.webp 1448w" sizes="(min-width: 1024px) 40vw, 90vw">
-                        <img class="panel__img" src="assets/service-palette.png" alt="フロストガラスを抜けて、朱色の光が広がっていく様子" width="1448" height="1086" decoding="async">
-                      </picture>
+                    <div class="panel__frame" role="img" aria-label="JASS Palette のイメージ：インフルエンサーのSNS投稿（#PR表記）から、フォロワー・口コミへ第三者の声が広がり、JASSNETと連動して計測される">
+                      <div class="mock mock--sns">
+                        <span class="mock__bg panel__img"></span>
+                        <div class="mock__bar"><span class="mock__app">JASS Palette <b>Influencer</b></span><span class="mock__note">UIイメージ</span></div>
+                        <div class="sns">
+                          <div class="sns-post">
+                            <div class="sns-post__head"><i class="sns-ava"></i><span class="sns-name">インフルエンサー<small>@creator</small></span><span class="sns-pr">#PR</span></div>
+                            <div class="sns-post__img"><i></i></div>
+                            <p class="sns-post__txt">実際に使ってみた、正直レビュー。</p>
+                            <div class="sns-post__act"><span><i class="ico-heart"></i>いいね</span><span><i class="ico-bubble"></i>コメント</span><span class="mock__x"><i class="ico-share"></i>シェア</span></div>
+                          </div>
+                          <div class="sns-side">
+                            <ol class="sns-wave">
+                              <li><span class="num">01</span>投稿</li>
+                              <li><span class="num">02</span>フォロワー</li>
+                              <li><span class="num">03</span>口コミ</li>
+                            </ol>
+                            <div class="sns-facts">
+                              <p><span>報酬形態</span><b>固定報酬型</b></p>
+                              <p><span>訴求</span><b>第三者視点</b></p>
+                              <p class="mock__x"><span>計測</span><b>JASSNET連動</b></p>
+                            </div>
+                            <p class="sns-track mock__tall"><span>投稿リンク</span><i></i><span>JASSNET</span><i></i><span>成果計測</span></p>
+                            <p class="sns-55"><b class="num">55%</b><span>購入・契約時にSNS口コミが影響する割合（市場データ）</span></p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -317,11 +435,33 @@
                     </div>
                   </div>
                   <div class="panel__fig">
-                    <div class="panel__frame">
-                      <picture>
-                        <source type="image/webp" srcset="assets/service-digital-720.webp 720w, assets/service-digital.webp 1448w" sizes="(min-width: 1024px) 40vw, 90vw">
-                        <img class="panel__img" src="assets/service-digital.png" alt="黒と白の層が、朱色の接合部で噛み合う構造" width="1448" height="1086" decoding="async">
-                      </picture>
+                    <div class="panel__frame" role="img" aria-label="JASS Digital Marketing のイメージ：LPにアフィリエイト計測タグを埋め込み、予約カレンダーとHOT PEPPER BEAUTYのデータ連携で予約の重複を防ぐ">
+                      <div class="mock mock--dm">
+                        <span class="mock__bg panel__img"></span>
+                        <div class="mock__bar"><span class="mock__app">JASS Digital Marketing <b>LP × 予約</b></span><span class="mock__note">UIイメージ</span></div>
+                        <div class="dm">
+                          <div class="dm-lp">
+                            <p class="dm-url"><i></i><i></i><i></i><span>LP</span></p>
+                            <div class="dm-lp__body">
+                              <p class="dm-lp__h">はじめての方へ</p>
+                              <span class="dm-lp__img"></span>
+                              <span class="dm-lp__cta">申し込む →</span>
+                            </div>
+                            <p class="dm-code"><span class="dm-code__t">&lt;script&gt;</span><span class="mock__x"> 計測タグ</span><span class="dm-code__live">計測中</span></p>
+                          </div>
+                          <div class="dm-cal">
+                            <p class="dm-cal__h">予約カレンダー</p>
+                            <div class="dm-cal__grid" aria-hidden="true"><i></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i class="s"></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i></div>
+                            <ul class="dm-slots mock__x">
+                              <li><span class="num">10:00</span><span>予約済</span></li>
+                              <li class="is-sel"><span class="num">11:30</span><span>選択中</span></li>
+                              <li><span class="num">14:00</span><span>予約済</span></li>
+                            </ul>
+                            <p class="dm-check mock__tall"><i></i><span><b>来店確認</b>チェックイン完了</span></p>
+                          </div>
+                        </div>
+                        <p class="dm-sync"><span class="dm-sync__k">HOT PEPPER BEAUTY 連携</span><span class="dm-sync__v">予約重複を防止</span></p>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -344,11 +484,31 @@
                     </div>
                   </div>
                   <div class="panel__fig">
-                    <div class="panel__frame">
-                      <picture>
-                        <source type="image/webp" srcset="assets/service-commerce-720.webp 720w, assets/service-commerce.webp 1448w" sizes="(min-width: 1024px) 40vw, 90vw">
-                        <img class="panel__img" src="assets/service-commerce.png" alt="石材と金属の円柱が、朱色のシムを介して均衡する構成" width="1448" height="1086" decoding="async">
-                      </picture>
+                    <div class="panel__frame" role="img" aria-label="Commerce &amp; Advisory のイメージ：家庭用換気扇フィルターと界面活性剤不使用の経血用洗剤のEC商品ページ、顧問・コンサルティング・人材マッチングの支援領域">
+                      <div class="mock mock--ec">
+                        <span class="mock__bg panel__img"></span>
+                        <div class="mock__bar"><span class="mock__app">Commerce <b>EC × Advisory</b></span><span class="mock__note">UIイメージ</span></div>
+                        <div class="ec">
+                          <div class="ec-item">
+                            <span class="ec-item__img ec-item__img--filter"></span>
+                            <p class="ec-item__tag">EC・卸売</p>
+                            <p class="ec-item__name">家庭用換気扇フィルター</p>
+                            <span class="ec-item__btn mock__x">カートに入れる</span>
+                          </div>
+                          <div class="ec-item">
+                            <span class="ec-item__img ec-item__img--care"></span>
+                            <p class="ec-item__tag">フェムケア</p>
+                            <p class="ec-item__name">経血用洗剤<small>界面活性剤不使用</small></p>
+                            <span class="ec-item__btn mock__x">カートに入れる</span>
+                          </div>
+                        </div>
+                        <p class="adv-k mock__tall">支援領域</p>
+                        <ul class="adv">
+                          <li><span class="num">A</span>顧問</li>
+                          <li><span class="num">B</span>コンサルティング</li>
+                          <li><span class="num">C</span>人材マッチング</li>
+                        </ul>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -567,15 +727,20 @@
         <div class="profile__aside">
           <p class="profile__wordmark" aria-hidden="true">株式会社JASS</p>
           <p class="profile__sig" lang="en">Your Sales Growth Partner.</p>
-          <figure class="profile__visual" data-reveal>
-            <div class="editorial-frame editorial-frame--wide">
-              <picture>
-                <source type="image/webp" srcset="assets/studio-architecture-960.webp 960w, assets/studio-architecture.webp 1376w" sizes="(min-width: 960px) 40vw, 100vw">
-                <img src="assets/studio-architecture.jpg" alt="コンクリートとガラスの空間に朱色の光が差し込む現代建築イメージ" width="1376" height="768" loading="lazy" decoding="async">
-              </picture>
+          <div class="hq" data-reveal>
+            <p class="hq__label meta" lang="en">Locations (02)</p>
+            <div class="hq__row">
+              <p class="hq__k meta num">01 — Tokyo HQ</p>
+              <p class="hq__v">東京・恵比寿</p>
+              <p class="hq__d">〒150-0011 東京都渋谷区東3丁目22-14<br>グランファースト恵比寿 1F</p>
             </div>
-            <figcaption class="editorial-cap meta" aria-hidden="true"><span>Tokyo · Osaka</span><span>Brand Visual</span></figcaption>
-          </figure>
+            <div class="hq__link" aria-hidden="true"><span class="num">TYO</span><i></i><span class="num">OSA</span></div>
+            <div class="hq__row">
+              <p class="hq__k meta num">02 — Osaka Branch</p>
+              <p class="hq__v">大阪・江之子島</p>
+              <p class="hq__d">大阪府大阪市西区江之子島2丁目1-37 4412</p>
+            </div>
+          </div>
         </div>
         <dl class="profile__list">
           <div class="profile__row"><dt>社名</dt><dd>株式会社JASS<br><span class="profile__sub">JASS, inc. / Japan All System Service / 日本総合システムサービス</span></dd></div>
@@ -613,7 +778,10 @@
           </div>
         </div>
 
-        <form class="form" data-contact-form novalidate aria-describedby="form-hint form-how">
+        <!-- data-endpoint: set a real form-receiving URL at launch (e.g. a POST API).
+             Empty = not connected → honest mailer draft / copy / phone only.
+             Set = fetch POST; the "送信完了" message appears only after an HTTP 2xx. -->
+        <form class="form" method="post" data-contact-form data-endpoint="" novalidate aria-describedby="form-hint form-how">
           <p class="form__hint" id="form-hint"><span aria-hidden="true">*</span> は必須項目です。</p>
 
           <fieldset class="form__group form__group--radio" aria-describedby="err-topic">
@@ -682,14 +850,17 @@
           </details>
 
           <div class="form__actions">
-            <button class="btn btn--primary" type="submit" data-action="mailto" data-cursor="DRAFT">
-              <span>メールソフトで下書きを作成</span><span class="btn__icon" aria-hidden="true">↗</span>
+            <button class="btn btn--primary form__primary" type="submit" data-action="submit" data-cursor="DRAFT">
+              <span data-submit-label>メールソフトで下書きを作成</span><span class="btn__icon" aria-hidden="true" data-submit-icon>↗</span>
             </button>
             <button class="btn btn--ghost" type="button" data-action="copy" data-cursor="COPY">
               <span>問い合わせ内容をコピー</span><span class="btn__icon" aria-hidden="true">⧉</span>
             </button>
+            <a class="btn btn--ghost" href="tel:05017215801" data-cursor="CALL">
+              <span>電話で相談する <span class="num">050-1721-5801</span></span><span class="btn__icon" aria-hidden="true">→</span>
+            </a>
           </div>
-          <p class="form__how" id="form-how">入力後にメールソフトが開きます。内容を確認して送信してください。メールソフトが使えない場合は、文面をコピーして <a class="text-link" href="mailto:contact@jass-inc.com">contact@jass-inc.com</a> 宛にお送りください。</p>
+          <p class="form__how" id="form-how" data-form-how>このフォームはまだ送信先に接続されていないため、ボタンを押すとメールソフトで下書きが開きます（自動では送信されません）。内容を確認して送信してください。メールソフトが使えない場合は、文面をコピーして <a class="text-link" href="mailto:contact@jass-inc.com">contact@jass-inc.com</a> 宛にお送りいただくか、お電話でご相談ください。</p>
 
           <div class="form__status" data-form-status role="status" aria-live="polite"></div>
         </form>

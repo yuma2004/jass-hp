@@ -13,7 +13,7 @@
 | [`3/`](3/) | **JASS Reimagined / 脱テンプレート・エディトリアル** | 全幅ワードマーク・写真モザイク・データポスター・斜めスライス事業展示のエディトリアル構成（[詳細](3/BRIEF.md)） |
 | [`4/`](4/) | **JASS Live Media Engine / 事業直結3D・WebGL** | ローカルThree.jsとカスタムGLSLで全6シーン（3Dメディアウォール・成果ゲート・日本列島アドネットワーク・4事業3Dポッド・伴走フロー・東京⇄大阪アーク）を描画（[詳細](4/BRIEF.md)） |
 | [`5/`](5/) | **JASS Bifurcation & Craft / 分岐と倍増のフラット3D** | ASP事業「JASSNET」を主軸に、フラット3トーン幾何学3D（分岐ゲート・ズームスルー / アウトライン充填台帳 / 白反転ベントー / JASSNETアイソメ橋梁 / 3Dルーバー）で構築（[詳細](5/BRIEF.md) / [デザイン仕様](5/DESIGN.md)） |
-| [`9/`](9/) | **JASS Spatial Editorial Showcase v5 / 広告代理店向け3Dメディア空間×横スライド×粒子ファネル** | Three.js r187で7枚の立体エディトリアルメディアパネルと朱色光路を3D円弧配置（マウス視点・Raycasterホバー浮上対応）、Manifesto・Companyにも建築/成長ビジュアルを統合し、Services正面横スライド・Canvas 2Dドラッグ粒子ファネルと組み合わせた決定版（[詳細](9/BRIEF.md) / [デザイン仕様](9/DESIGN.md)） |
+| [`9/`](9/) | **JASS Concrete Performance Agency v6 / 3D成果フロー×事業UIモック×粒子ファネル** | 抽象表現を卒業し、Three.js r187で「MEDIA & SNS → LP & Web申込 → 来店 → 本契約」の4ステップ立体カードが成果地点切替で浮上・朱色ロックオンする3D FV、Services 4事業の具体UIモック、Manifesto運用見直し図、実送信エンドポイント対応フォームを備えた決定版（[詳細](9/BRIEF.md) / [デザイン仕様](9/DESIGN.md)） |
 
 ---
 
