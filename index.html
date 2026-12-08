@@ -435,8 +435,8 @@
         <div class="model__sim-col">
           <div class="sim" data-sim data-gate="web" role="group" aria-labelledby="sim-title">
             <div class="sim__head">
-              <p class="meta">Conversion Gate</p>
-              <h3 class="sim__title" id="sim-title">成果地点を動かしてみる</h3>
+              <p class="meta">成果地点を選ぶ</p>
+              <h3 class="sim__title" id="sim-title">どこで広告費が発生する？</h3>
             </div>
 
             <fieldset class="sim__gates">
@@ -447,32 +447,26 @@
             </fieldset>
 
             <div class="ladder" data-ladder>
-              <div class="ladder__stage">
-              <span class="ladder__gate" aria-hidden="true"><span class="ladder__gate-tag">成果地点</span></span>
-              <ol class="ladder__cols" aria-hidden="true">
-                <li class="ladder__col" style="--h: 100%"><button type="button" class="ladder__hit" tabindex="-1" disabled><i class="ladder__bar"></i><span class="ladder__name">表示</span></button></li>
-                <li class="ladder__col" style="--h: 64%"><button type="button" class="ladder__hit" tabindex="-1" disabled><i class="ladder__bar"></i><span class="ladder__name">クリック</span></button></li>
-                <li class="ladder__col" style="--h: 40%" data-stage="web"><button type="button" class="ladder__hit" tabindex="-1" data-pick="web"><i class="ladder__bar"></i><span class="ladder__name">Web申込</span></button></li>
-                <li class="ladder__col" style="--h: 26%" data-stage="visit"><button type="button" class="ladder__hit" tabindex="-1" data-pick="visit"><i class="ladder__bar"></i><span class="ladder__name">来店</span></button></li>
-                <li class="ladder__col" style="--h: 16%" data-stage="contract"><button type="button" class="ladder__hit" tabindex="-1" data-pick="contract"><i class="ladder__bar"></i><span class="ladder__name">本契約</span></button></li>
+              <p class="ladder__label">ユーザーの行動</p>
+              <ol class="ladder__steps" aria-hidden="true">
+                <li class="ladder__step"><span class="ladder__hit"><span class="ladder__no num">01</span><span class="ladder__name">広告表示</span></span></li>
+                <li class="ladder__step"><span class="ladder__hit"><span class="ladder__no num">02</span><span class="ladder__name">クリック</span></span></li>
+                <li class="ladder__step"><button type="button" class="ladder__hit" tabindex="-1" data-pick="web"><span class="ladder__no num">03</span><span class="ladder__name">Web申込</span></button></li>
+                <li class="ladder__step"><button type="button" class="ladder__hit" tabindex="-1" data-pick="visit"><span class="ladder__no num">04</span><span class="ladder__name">来店</span></button></li>
+                <li class="ladder__step"><button type="button" class="ladder__hit" tabindex="-1" data-pick="contract"><span class="ladder__no num">05</span><span class="ladder__name">本契約</span></button></li>
               </ol>
-              </div>
 
-              <div class="ladder__row ladder__row--upfront">
-                <p class="ladder__label">先行投資型</p>
-                <div class="ladder__track"><span class="ladder__cost">掲載・表示の段階から費用が先行</span></div>
-              </div>
-              <div class="ladder__row ladder__row--perf">
-                <p class="ladder__label">成果報酬型 <b>JASSNET</b></p>
-                <div class="ladder__track">
-                  <span class="ladder__free">¥0</span>
-                  <span class="ladder__pay">¥ 後払い</span>
-                </div>
-              </div>
+              <p class="ladder__label">成果報酬型 <b>JASSNET</b> の広告費</p>
+              <ol class="ladder__cells" aria-hidden="true">
+                <li></li><li></li><li></li><li></li><li></li>
+              </ol>
+
+              <p class="ladder__label">一般的な先行投資型の広告費</p>
+              <p class="ladder__upfront" aria-hidden="true"><span>¥</span>成果に関係なく、掲載の時点で発生</p>
             </div>
 
             <p class="sim__readout" data-sim-readout aria-live="polite"></p>
-            <p class="sim__note">※ 仕組みを説明するための概念図です。棒の高さ・比率は実績値ではなく、特定の成果・売上を保証するものではありません。</p>
+            <p class="sim__note">※ 仕組みを説明するための概念図です。特定の成果・売上を保証するものではありません。</p>
           </div>
         </div>
 
@@ -489,7 +483,7 @@
             <li class="merit" data-reveal>
               <span class="merit__idx num">02</span>
               <div>
-                <h4 class="merit__t">メディアとアフィリエイターが、営業チャネルになる。</h4>
+                <h4 class="merit__t">メディアとアフィリエイターが、<span class="nobr">営業チャネルになる。</span></h4>
                 <p>多数のメディアと、数千〜数万のフォロワーを持つアフィリエイターを通じて、「広く」「深く」訴求できます。</p>
               </div>
             </li>

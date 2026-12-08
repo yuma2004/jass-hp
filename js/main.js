@@ -453,20 +453,23 @@
     if (!sim) return;
     const out = $('[data-sim-readout]', sim);
     const ladder = $('[data-ladder]', sim);
-    const cols = ladder ? $$('.ladder__col', ladder) : [];
+    const steps = ladder ? $$('.ladder__step', ladder) : [];
+    const cells = ladder ? $$('.ladder__cells li', ladder) : [];
+    const CELL = { pre: '¥0', gate: '¥ 発生', post: '—' };
     const radios = $$('input[name="gate"]', sim);
     const COPY = {
-      web: { label: 'Web申込', text: 'Webでの申し込み完了を成果として計上。表示・クリックは ¥0、費用は申し込み1件ごとの後払いです。' },
-      visit: { label: '来店', text: '店舗への来店を成果として計上。申し込みまでは ¥0、来店1件ごとの後払いで実店舗への送客に連動します。' },
-      contract: { label: '本契約', text: '本契約の成立を成果として計上。来店までは ¥0、費用は契約1件ごとの後払いです。' },
+      web: { label: 'Web申込', text: '広告が表示・クリックされるだけなら ¥0。Webでの申し込みが1件完了するごとに、広告費を後払いします。' },
+      visit: { label: '来店', text: '申し込みまでは ¥0。お客様が実際に来店した1件ごとに、広告費を後払いします。' },
+      contract: { label: '本契約', text: '来店までは ¥0。本契約が1件成立するごとに、広告費を後払いします。' },
     };
     const render = (gate) => {
       const c = COPY[gate];
       if (!c) return;
       const gi = GATES[gate];
       sim.dataset.gate = gate;
-      if (ladder) ladder.style.setProperty('--gi', gi);
-      cols.forEach((col, i) => { col.dataset.s = i < gi ? 'pre' : i === gi ? 'gate' : 'post'; });
+      const state = (i) => (i < gi ? 'pre' : i === gi ? 'gate' : 'post');
+      steps.forEach((el, i) => { el.dataset.s = state(i); });
+      cells.forEach((el, i) => { el.dataset.s = state(i); el.textContent = CELL[state(i)]; });
       if (out) {
         out.textContent = '';
         const b = document.createElement('b');
